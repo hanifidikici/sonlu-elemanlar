@@ -1,0 +1,1800 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style id="mhd-brand">
+.mhd-top,.mhd-foot{box-sizing:border-box;margin:0;font:500 13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.01em;background:#121722;color:#e9edf5;-webkit-font-smoothing:antialiased}
+.mhd-top *,.mhd-foot *{box-sizing:border-box}
+.mhd-top{position:relative;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:38px;padding:6px max(4vw,14px);border-bottom:1px solid #2a3142}
+.mhd-top a,.mhd-foot a{color:inherit;text-decoration:none}
+.mhd-top a:hover,.mhd-foot a:hover{text-decoration:underline;text-underline-offset:3px}
+.mhd-top .mhd-hub{display:inline-flex;align-items:center;gap:8px;color:#aab3c5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mhd-top .mhd-hub svg{flex:none}
+.mhd-top .mhd-name{font-weight:650;color:#fff;white-space:nowrap}
+.mhd-foot{position:relative;z-index:2;padding:22px max(4vw,14px);border-top:1px solid #2a3142;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.mhd-foot .mhd-name{font-weight:650;color:#fff}
+.mhd-foot .mhd-mut{color:#aab3c5}
+@media print{.mhd-top,.mhd-foot{background:none;color:#000;border-color:#999}.mhd-top .mhd-name,.mhd-foot .mhd-name{color:#000}}
+</style>
+</head><body><div class="mhd-top"><a class="mhd-hub" href="https://hanifidikici.github.io/"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.2h-4l-.4 2.7a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg><span>Mühendislik Çalışma Notları</span></a><span class="mhd-name">Muhammet Hanifi Dikici</span></div>
+<title>Sonlu Elemanlar Çalışma Defteri</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..650;1,7..72,400..500&display=swap">
+<style>
+/* Düzen: ders defteri — masaüstünde solda sabit içindekiler, ortada okuma sütunu; etkileşimli şekiller kâğıt beyazı panellerde.
+   İmza: FEA kontur renkleri (mavi→kırmızı) gerilmeyi, eleman renkleri (e1–e4) montajı kodlar; ankastre mesnet taraması her şekilde aynı. */
+:root{
+  --bg:#F2F4F7; --paper:#FFFFFF; --ink:#15202B; --muted:#586674; --line:#D8DEE5; --line-strong:#B4BFCA;
+  --accent:#2742B5; --accent-ink:#FFFFFF; --accent-soft:#E7EBFA;
+  --ok:#187A48; --ok-soft:#E1F2E8; --bad:#B3261E; --bad-soft:#FAE6E4; --warn:#7A5200; --warn-soft:#FDF3D7;
+  --e1:#2B59C3; --e2:#109C93; --e3:#C98C00; --e4:#D9472A;
+  --c0:#2B59C3; --c1:#1AA6B7; --c2:#5DBB63; --c3:#F2C14E; --c4:#E4572E;
+  --hatch:#8996A4;
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Literata",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E141A; --paper:#151D25; --ink:#E3E9EF; --muted:#98A6B3; --line:#26323D; --line-strong:#3B4956;
+    --accent:#93A6FF; --accent-ink:#0E141A; --accent-soft:#1B2547;
+    --ok:#62CF95; --ok-soft:#13301F; --bad:#FF8C7C; --bad-soft:#3A1A16; --warn:#F2C14E; --warn-soft:#2F2710;
+    --e1:#6C90F2; --e2:#35C8BD; --e3:#F0B530; --e4:#F2724F;
+    --hatch:#6B7987; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E141A; --paper:#151D25; --ink:#E3E9EF; --muted:#98A6B3; --line:#26323D; --line-strong:#3B4956;
+  --accent:#93A6FF; --accent-ink:#0E141A; --accent-soft:#1B2547;
+  --ok:#62CF95; --ok-soft:#13301F; --bad:#FF8C7C; --bad-soft:#3A1A16; --warn:#F2C14E; --warn-soft:#2F2710;
+  --e1:#6C90F2; --e2:#35C8BD; --e3:#F0B530; --e4:#F2724F;
+  --hatch:#6B7987; color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:var(--f-body); font-size:17px; line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+b,strong{font-weight:620}
+sub,sup{font-size:.68em;line-height:0}
+i.v{font-style:italic}
+
+/* ---------- iskelet ---------- */
+.shell{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-block:20px 96px}
+main{min-width:0}
+.toc{font-family:var(--f-display);font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:4px 14px;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:750;font-stretch:85%;font-size:17px;color:var(--ink);text-decoration:none;margin-right:6px;letter-spacing:.01em}
+.brand-mark{width:22px;height:22px;flex:none;border-radius:4px;background:linear-gradient(135deg,var(--c0),var(--c1) 30%,var(--c2) 50%,var(--c3) 70%,var(--c4))}
+.toc-label{display:inline-block;padding:5px 11px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink);text-decoration:none;font-weight:600;font-size:13px;background:var(--paper)}
+.toc ol{display:none}
+@media (min-width:1080px){
+  .shell{grid-template-columns:208px minmax(0,1fr);gap:56px;padding-block:32px 120px}
+  .toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;max-height:calc(100vh - 48px);overflow:auto;display:block;border:0;padding:0}
+  .brand{margin:0 0 22px}
+  .toc-group{margin-bottom:22px}
+  .toc-label{display:block;border:0;background:none;padding:0 0 6px;font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .toc ol{display:block;list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+  .toc li a{display:block;padding:4px 0 4px 12px;margin-left:-1px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;line-height:1.35}
+  .toc li a:hover{color:var(--ink)}
+  .toc li a.active{color:var(--ink);border-left-color:var(--accent);font-weight:600}
+}
+
+/* ---------- tipografi ---------- */
+h1,h2,h3,h4{font-family:var(--f-display);font-stretch:85%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6.2vw,60px);font-weight:780;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.6vw,34px);font-weight:720}
+h3{font-size:21px;font-weight:680}
+h4{font-size:17px;font-weight:680}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:19px;line-height:1.6;max-width:62ch}
+.prose{max-width:70ch;display:grid;gap:14px}
+p.prose{display:block}
+.prose ul,.prose ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.muted{color:var(--muted)}
+.small{font-size:15px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+section{padding-block:44px 8px;display:grid;gap:18px;scroll-margin-top:16px}
+section > h2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.stepno{font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--accent-ink);background:var(--accent);border-radius:6px;padding:2px 8px;letter-spacing:.04em;transform:translateY(-4px)}
+.part{margin-top:56px;padding:28px 0 6px;border-top:2px solid var(--ink);display:grid;gap:10px;scroll-margin-top:16px}
+.part h2{font-size:clamp(32px,5vw,46px);font-weight:780}
+.part .lead{font-size:18px}
+
+/* ---------- matematik ---------- */
+.m{font-family:var(--f-body);font-size:1.06em;white-space:nowrap}
+.m i{font-style:italic}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.25}
+.frac > span:first-child{border-bottom:1.2px solid currentColor;padding:0 .25em .05em}
+.frac > span:last-child{padding:.05em .25em 0}
+.eqs{display:grid;gap:4px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 0;border-bottom:1px dashed var(--line);overflow-x:auto}
+.eq:last-child{border-bottom:0}
+.eq .lbl{font-size:15px;color:var(--muted);min-width:0;flex:1 1 200px}
+.eq .m{flex:0 1 auto;font-size:1.15em}
+.eq .no{font-family:var(--f-mono);font-size:13px;color:var(--muted);flex:none}
+.bm{display:inline-grid;gap:3px 16px;position:relative;padding:4px 13px;vertical-align:middle;text-align:center;font-variant-numeric:tabular-nums}
+.bm::before,.bm::after{content:"";position:absolute;top:0;bottom:0;width:7px;border:1.6px solid currentColor}
+.bm::before{left:0;border-right:0}
+.bm::after{right:0;border-left:0}
+.bm.vec::before{border-radius:9px 0 0 9px}
+.bm.vec::after{border-radius:0 9px 9px 0}
+.bm > span{padding:1px 4px;border-radius:4px;transition:background .25s}
+.bm > span.z{color:var(--muted)}
+.bm > span.hl{background:var(--accent-soft);color:var(--ink)}
+.bm > span.chg{background:var(--warn-soft);color:var(--warn);font-weight:600}
+.sys{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;font-family:var(--f-body);padding:8px 2px}
+.sys .op{font-size:1.2em}
+.scroll{overflow-x:auto;max-width:100%}
+
+/* ---------- paneller ve kontroller ---------- */
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:16px;min-width:0}
+.panel > figcaption,.cap{font-size:14.5px;color:var(--muted);line-height:1.55}
+.panel-title{font-family:var(--f-display);font-weight:680;font-size:15px;letter-spacing:.01em;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid currentColor;border-radius:4px;padding:1px 6px}
+.fig-scroll{overflow-x:auto;max-width:100%}
+.fig-scroll svg{display:block;width:100%;height:auto;margin:0 auto}
+#loopSvg{max-width:640px}#avgSvg{max-width:600px}#bracketSvg,#beamSvg{max-width:620px}#meshSvg{max-width:760px}
+@media (max-width:640px){
+  #heroSvg,#plateSvg{min-width:560px}#netSvg,#meshSvg,#avgSvg{min-width:520px}#bracketSvg,#beamSvg{min-width:470px}
+  #elemSvg,#springSvg,#plotU,#plotS{min-width:380px}#probSvg{min-width:340px}
+  .eq .m{white-space:normal}
+  .swipe{display:block!important}
+  .fig-scroll{padding-bottom:4px}
+}
+svg text{font-family:var(--f-display)}
+svg .tm{font-family:var(--f-body);font-style:italic}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end}
+.ctl{display:grid;gap:4px;min-width:0;flex:1 1 170px}
+.ctl label,.ctl .lab{font-family:var(--f-display);font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.ctl output,.ctl .val{font-family:var(--f-mono);color:var(--ink);font-weight:600;font-size:13.5px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0}
+.field{display:grid;gap:4px;min-width:0}
+.field label{font-family:var(--f-display);font-size:13px;color:var(--muted)}
+.field input,.field select{font-family:var(--f-mono);font-size:14.5px;padding:7px 9px;border:1px solid var(--line-strong);border-radius:7px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.btn{font-family:var(--f-display);font-weight:620;font-size:14px;line-height:1.2;padding:8px 14px;border-radius:8px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line-strong);border-radius:9px;padding:3px;gap:3px;background:var(--bg)}
+.seg button{font-family:var(--f-display);font-size:13.5px;font-weight:600;border:0;background:none;color:var(--muted);padding:6px 12px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+dl.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 18px;margin:0}
+dl.readout div{display:grid;gap:2px;min-width:0}
+dl.readout dt{font-family:var(--f-display);font-size:12.5px;color:var(--muted)}
+dl.readout dd{margin:0;font-family:var(--f-mono);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+dl.readout dd.good{color:var(--ok)}
+.cbar{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.cbar i{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--c0),var(--c1),var(--c2),var(--c3),var(--c4))}
+
+.note,.warnbox{border-radius:10px;padding:14px 16px;font-size:15.5px;line-height:1.6;display:grid;gap:6px}
+.note{background:var(--accent-soft)}
+.warnbox{background:var(--warn-soft)}
+.note .h,.warnbox .h{font-family:var(--f-display);font-weight:700;font-size:14px;letter-spacing:.02em}
+.warnbox .h{color:var(--warn)}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:760px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.three{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:860px){.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* tanım kartları */
+.defs{display:grid;gap:14px}
+@media (min-width:760px){.defs{grid-template-columns:1fr 1fr}}
+.def{border-top:2px solid var(--ink);padding-top:12px;display:grid;gap:8px}
+.def .abbr{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.def blockquote{margin:0;font-style:italic}
+.def .plain{font-size:15.5px;color:var(--muted)}
+
+/* uygulama alanları */
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+@media (min-width:640px){.apps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:980px){.apps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.apps div{background:var(--paper);padding:12px 14px;display:grid;gap:2px}
+.apps b{font-family:var(--f-display);font-weight:650;font-size:15px}
+.apps span{font-size:14px;color:var(--muted);line-height:1.45}
+
+/* artı-eksi */
+.pc h3{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pc ol{margin:0;padding-left:1.2em;display:grid;gap:10px;font-size:16px}
+.pc ol li::marker{font-family:var(--f-mono);color:var(--muted);font-size:13px}
+.pill{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+
+/* akış */
+.flow{display:grid;justify-items:center;gap:0;max-width:760px}
+.fbox{font-family:var(--f-display);font-weight:650;font-size:15.5px;border:1.5px solid var(--ink);border-radius:8px;padding:9px 18px;background:var(--paper);text-align:center}
+.fbox.strong{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.fdown{width:2px;height:30px;background:var(--ink);position:relative;margin-bottom:6px}
+.fdown::after{content:"";position:absolute;left:-5px;bottom:-6px;border:6px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+.fq{border:1px solid var(--line-strong);border-radius:10px;padding:12px 16px;background:var(--paper);font-size:15px;max-width:520px;width:100%}
+.fq p{font-family:var(--f-display);font-weight:680;margin-bottom:4px}
+.fq ul{margin:0;padding-left:1.2em;display:grid;gap:2px}
+.fsplit{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:640px}
+.fsplit > div{display:grid;justify-items:center;align-content:start;gap:8px;text-align:center}
+.fsplit p{font-size:14.5px;color:var(--muted);line-height:1.5}
+.splitsvg{width:100%;max-width:420px;height:46px;display:block}
+
+/* aşamalar */
+.stage{display:grid;gap:10px;align-content:start;border-top:2px solid var(--ink);padding-top:12px}
+.stage .en{font-family:var(--f-mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
+.stage ol{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:15.5px}
+
+/* tablolar */
+table{border-collapse:collapse;font-size:15px;width:100%}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-display);font-weight:650;font-size:13px;color:var(--muted)}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:14px}
+.tablewrap{overflow:auto;max-width:100%;max-height:340px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.tablewrap thead th{position:sticky;top:0;background:var(--paper)}
+
+/* montaj */
+.asm{display:grid;gap:14px}
+.asm-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.asm-status{font-size:15.5px;min-height:3.2em}
+.asm-body{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:860px){.asm-body{grid-template-columns:230px minmax(0,1fr);align-items:start}}
+.asm-elem{display:grid;gap:10px;align-content:start}
+.asm-elem .chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:650;font-size:14px}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.gmat{border-collapse:separate;border-spacing:3px;width:auto;font-family:var(--f-body)}
+.gmat th{font-family:var(--f-body);font-style:italic;font-weight:400;font-size:14px;color:var(--muted);text-align:center;border:0;padding:2px 6px}
+.gmat td{border:0;border-radius:6px;padding:8px 10px;text-align:center;white-space:nowrap;min-width:64px;font-size:15px;background:var(--bg);transition:background .3s, box-shadow .3s}
+.gmat td.zero{color:var(--muted)}
+.gmat td.num{font-family:var(--f-mono);font-size:13.5px}
+.gmat td.new{box-shadow:0 0 0 2px var(--ink) inset;animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.sumline{font-family:var(--f-body);font-size:15px;color:var(--muted)}
+.sumline b{color:var(--ink);font-weight:600}
+
+/* düğüm gezgini */
+.nodex{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.nodex{grid-template-columns:200px minmax(0,1fr)}}
+.nodex svg .nd{cursor:pointer}
+.eqlist{display:grid;gap:4px;font-size:15.5px}
+.eqlist div{padding:5px 10px;border-radius:7px;transition:background .25s}
+.eqlist div.hl{background:var(--accent-soft)}
+.eqlist .tagn{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-right:8px}
+
+/* test */
+.quiz{display:grid;gap:14px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:10px}
+.q .qh{font-family:var(--f-display);font-weight:650;font-size:16.5px;line-height:1.35;display:flex;gap:10px}
+.q .qh span{font-family:var(--f-mono);font-size:12px;color:var(--muted);padding-top:3px;flex:none}
+.opts{display:grid;gap:6px}
+.opt{text-align:left;font-family:var(--f-body);font-size:15.5px;line-height:1.45;padding:9px 12px;border-radius:8px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--ink)}
+.q .exp{font-size:15px;line-height:1.55;color:var(--ink);padding:10px 12px;border-radius:8px;background:var(--bg)}
+.score{font-family:var(--f-display);font-weight:650;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+/* formül kartı */
+.card{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card div{background:var(--paper);padding:12px 14px;display:grid;gap:6px;align-content:start}
+.card .k{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.card .m{font-size:1.08em;white-space:normal}
+.gloss td:first-child{font-weight:600}
+.gloss td:nth-child(2){font-family:var(--f-mono);font-size:13.5px;color:var(--muted)}
+.swipe{display:none;font-family:var(--f-display);font-size:12.5px;color:var(--muted)}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:grid;gap:6px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" style="fill:var(--paper)"></rect>
+      <line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--hatch);stroke-width:2"></line>
+    </pattern>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="İçindekiler">
+  <a class="brand" href="#giris"><span class="brand-mark" aria-hidden="true"></span>SEM Defteri</a>
+  <div class="toc-group">
+    <a class="toc-label" href="#hafta1">Bölüm 1 · Temeller</a>
+    <ol>
+      <li><a href="#nedir">SEM nedir?</a></li>
+      <li><a href="#alanlar">Kullanım alanları</a></li>
+      <li><a href="#arti-eksi">Avantaj / dezavantaj</a></li>
+      <li><a href="#senaryo">Problemden çözüme</a></li>
+      <li><a href="#dongu">Modelleme döngüsü</a></li>
+      <li><a href="#braket">Örnek: konsol braket</a></li>
+      <li><a href="#asamalar">Analizin üç aşaması</a></li>
+    </ol>
+  </div>
+  <div class="toc-group">
+    <a class="toc-label" href="#hafta3">Bölüm 2 · Direkt formülasyon</a>
+    <ol>
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#adim1">1 · Bölme</a></li>
+      <li><a href="#adim2">2 · Eleman davranışı</a></li>
+      <li><a href="#denge">Düğüm dengesi</a></li>
+      <li><a href="#adim3">3 · Eleman denklemi</a></li>
+      <li><a href="#adim4">4 · Montaj</a></li>
+      <li><a href="#adim5">5 · Sınır şartı</a></li>
+      <li><a href="#coz">Çözüm ve gerilme</a></li>
+      <li><a href="#plaka">Çözümlü örnek</a></li>
+    </ol>
+  </div>
+  <div class="toc-group">
+    <a class="toc-label" href="#deney">Pekiştir</a>
+    <ol>
+      <li><a href="#deney">Yakınsama deneyi</a></li>
+      <li><a href="#test">Kendini test et</a></li>
+      <li><a href="#ozet">Formül kartı</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+<!-- ===================== GİRİŞ ===================== -->
+<header id="giris" style="display:grid;gap:18px;scroll-margin-top:16px">
+  <p class="eyebrow">Sonlu Elemanlar Analizi · Temeller ve direkt formülasyon</p>
+  <h1>Karmaşık bir parçayı yaylara bölüp çözmek</h1>
+  <p class="lead">Sonlu elemanlar yönteminin özü dört kelime: <b>böl, yaz, birleştir, çöz.</b> Elle çözemediğimiz bir parçayı, her biri yay gibi davranan küçük elemanlara böleriz. Her yayın denklemi tek satırdır. Bu denklemleri birleştirince tek bir matris denklemi çıkar; onu çözünce parçanın her noktasının ne kadar yer değiştirdiğini buluruz.</p>
+
+  <figure class="panel" style="margin:0">
+    <div class="panel-title"><span class="tag">Etkileşimli</span> Eleman sayısını değiştir, yaklaşımın nasıl iyileştiğini izle</div>
+    <p class="swipe">Şekli yana kaydır: üç model yan yana.</p>
+    <div class="fig-scroll"><svg id="heroSvg" viewBox="0 0 660 400" role="img" aria-label="Konik çubuk, basamaklı yaklaşımı ve yay modeli"></svg></div>
+    <div class="cbar" aria-hidden="true"><span id="heroSmin">4000 psi</span><i></i><span id="heroSmax">8000 psi</span></div>
+    <div class="controls">
+      <div class="ctl" style="flex-basis:260px">
+        <label for="heroN">Eleman sayısı (n) <output id="heroNOut" for="heroN">4</output></label>
+        <input type="range" id="heroN" min="1" max="12" value="4">
+      </div>
+    </div>
+    <dl class="readout">
+      <div><dt>Uç yer değiştirmesi · SEM</dt><dd id="heroFem">—</dd></div>
+      <div><dt>Uç yer değiştirmesi · tam çözüm</dt><dd id="heroExact">—</dd></div>
+      <div><dt>Hata</dt><dd id="heroErr">—</dd></div>
+      <div><dt>Global matris boyutu</dt><dd id="heroDim">—</dd></div>
+    </dl>
+    <figcaption>Renkler gerilmeyi gösterir: mavi düşük, kırmızı yüksek; ANSYS'teki kontur grafikleriyle aynı mantık. Çubuk aşağı doğru daraldığı için gerilme alt uçta en büyüktür. Örnek değerler: w₁ = 2 in, w₂ = 1 in, t = 0.125 in, L = 10 in, E = 10.4 × 10⁶ psi, P = 1000 lb (Moaveni, Örnek 1.1).</figcaption>
+  </figure>
+
+  <div class="note">
+    <p class="h">Bu sayfayı nasıl çalışmalı?</p>
+    <p>Önce 1. bölümü oku: yöntemin ne olduğunu ve bir analizin hangi aşamalardan geçtiğini öğreneceksin. Sonra 2. bölümün beş adımını sırayla takip et; her adımda etkileşimli şekli kurcala. En sonda delikli plaka örneğini kâğıt üzerinde kendin çöz ve sonucunu sayfadakiyle karşılaştır. Test bölümü, sınava girmeden önce eksiklerini gösterir.</p>
+  </div>
+</header>
+
+<!-- ===================== 1. HAFTA ===================== -->
+<div class="part" id="hafta1">
+  <p class="eyebrow">Bölüm 1</p>
+  <h2>Temeller: yöntem nedir, nerede kullanılır, nasıl uygulanır?</h2>
+</div>
+
+<section id="nedir">
+  <h2>SEM nedir?</h2>
+  <div class="defs">
+    <div class="def">
+      <span class="abbr">SEM · Sonlu Elemanlar Metodu · FEM</span>
+      <blockquote>“Mühendislik problemlerinin matematiksel bir ifade olarak tanımlanıp çözümlendirilmesidir.”</blockquote>
+      <p class="plain">Sade dille: yöntemin kendisi. Kâğıt üzerindeki matematik.</p>
+    </div>
+    <div class="def">
+      <span class="abbr">SEA · Sonlu Elemanlar Analizi · FEA</span>
+      <blockquote>“Bir mühendislik probleminin fiziksel olarak modellenmesi sonrasında simülasyonlarının yapılabilmesi için kullanılan nümerik hesaplama tekniğidir.”</blockquote>
+      <p class="plain">Sade dille: yöntemi gerçek bir parçaya uygulamak. ANSYS'te yaptığın iş budur.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p><b>Neden gerekli?</b> Mukavemet derslerindeki kiriş, mil ve plaka formülleri basit geometriler içindir. Gerçek parçalarda delik, köşe yuvarlatması, değişken kesit, birden fazla malzeme olur ve kapalı formda (analitik) bir çözüm bulunamaz. SEM bu sorunu parçayı, davranışını bildiğimiz basit parçalara bölerek aşar.</p>
+    <p><b>“Sonlu” ne demek?</b> Gerçek cisim süreklidir: sonsuz sayıda noktası, dolayısıyla sonsuz sayıda bilinmeyen yer değiştirmesi vardır. SEM modelinde ise bilinmeyenler yalnızca sonlu sayıdaki <b>düğüm noktalarındadır</b>. Yüz düğüm varsa yüz bilinmeyen ve yüz denklem vardır; bunu bilgisayar saniyeler içinde çözer. Düğümlerin arasındaki davranış, elemanın basit kabulüyle (örneğin “eleman bir yay gibidir”) yaklaşık olarak temsil edilir.</p>
+  </div>
+</section>
+
+<section id="alanlar">
+  <h2>Nerelerde kullanılır?</h2>
+  <p class="prose">Slayttaki görseller bir uçak gövdesinin ağını (mesh), bir dişlinin ve türbin çarkının gerilme dağılımını, bir F1 aracının çevresindeki hava akışını, diz eklemi ve diş modellerini ve bir köprü kafes sisteminin sehimini gösteriyordu. Yöntem aynı; değişen yalnızca çözülen fiziksel denklem.</p>
+  <div class="apps">
+    <div><b>Gerilme analizi</b><span>Braket, şaft, basınçlı kap</span></div>
+    <div><b>Akışkanlar mekaniği</b><span>Boru içi akış, pompa</span></div>
+    <div><b>Isı iletimi</b><span>Isıl genleşme, yalıtım</span></div>
+    <div><b>Dalga yayılımı</b><span>Akustik ve elastik dalgalar</span></div>
+    <div><b>Elastisite ve plastisite</b><span>Akma sonrası kalıcı şekil değiştirme</span></div>
+    <div><b>Darbe analizleri</b><span>Çarpışma, düşme testi</span></div>
+    <div><b>Sismik analizler</b><span>Bina ve köprülerin deprem davranışı</span></div>
+    <div><b>Aerodinamik</b><span>Kanat, yarış aracı gövdesi</span></div>
+    <div><b>Gürültü ve titreşim</b><span>Doğal frekans, rezonans</span></div>
+    <div><b>Yorulma analizleri</b><span>Tekrarlı yük altında ömür</span></div>
+    <div><b>Biyomekanik</b><span>Diz eklemi, kemik</span></div>
+    <div><b>Medikal uygulamalar</b><span>İmplant, diş protezi</span></div>
+  </div>
+</section>
+
+<section id="arti-eksi">
+  <h2>Avantajlar ve dezavantajlar</h2>
+  <div class="two">
+    <div class="pc">
+      <h3><span class="pill ok">Avantaj</span></h3>
+      <ol>
+        <li><b>Karmaşık geometriler</b> incelenebilir. Çözüm bölgesi daraltılabilir; örneğin yalnızca delik çevresinde sık ağ kullanılarak lokal ve hassas hesap yapılır.</li>
+        <li><b>Farklı ve karmaşık malzemelerden</b> oluşan yapılar (çok parçalı, kompozit) rahatlıkla analiz edilir.</li>
+        <li><b>Anizotropi</b> (yöne bağlı özellik), <b>nonlineer</b> malzeme modelleri ve <b>zamana bağlı</b> özellikler hesaba katılabilir.</li>
+        <li><b>Makrolar</b> yazılarak (ANSYS'te APDL gibi) problem genelleştirilir; aynı model farklı parametrelerle tekrar tekrar çözülür.</li>
+        <li>Yöntem hem <b>fiziksel</b> hem <b>matematiksel</b> temele oturur.</li>
+      </ol>
+    </div>
+    <div class="pc">
+      <h3><span class="pill bad">Dezavantaj</span></h3>
+      <ol>
+        <li>Sonuçların doğruluğu <b>girilen verilerin ve seçilen yöntemin</b> doğruluğuna bağlıdır. Yanlış malzeme değeri ya da yanlış sınır şartı, hatasız görünen ama yanlış bir sonuç üretir.</li>
+        <li>Doğru sonuç için <b>ağın (mesh) kabul edilebilir</b> olması gerekir. Karmaşık geometrilerde bu ciddi deneyim ister.</li>
+        <li>Sonuçlar <b>doğrudan kabul edilmemelidir.</b> Fiziksel problem iyice incelenmeli; mümkünse bir test ya da el hesabıyla doğrulama yapılmalıdır.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="senaryo">
+  <h2>Fiziksel problemden çözüme</h2>
+  <p class="prose">Her mühendislik analizi aynı yoldan geçer. Önce gerçek problemi sorularla tanımlarız, sonra onu denklemlere (matematiksel modele) çeviririz, en son bu denklemleri çözeriz.</p>
+  <div class="flow">
+    <div class="fbox">Fiziksel problem</div>
+    <div class="fdown" aria-hidden="true"></div>
+    <div class="fq">
+      <p>Potansiyel sorular</p>
+      <ul>
+        <li>Beklenen deformasyon büyüklüğü nedir?</li>
+        <li>Isı transferi var mı, varsa ne kadar?</li>
+        <li>Malzeme tipi ve özellikleri nedir?</li>
+        <li>Malzeme yekpare mi, birden fazla parça mı?</li>
+        <li>Sınır koşulları nedir? Yükleme durumu nedir?</li>
+      </ul>
+    </div>
+    <div class="fdown" aria-hidden="true"></div>
+    <div class="fbox">Matematiksel model</div>
+    <svg class="splitsvg" viewBox="0 0 420 46" aria-hidden="true">
+      <line x1="210" y1="2" x2="112" y2="38" style="stroke:var(--ink);stroke-width:2"></line>
+      <polygon points="105,42 110,31 118,38" style="fill:var(--ink)"></polygon>
+      <line x1="210" y1="2" x2="308" y2="38" style="stroke:var(--ink);stroke-width:2"></line>
+      <polygon points="315,42 302,38 310,31" style="fill:var(--ink)"></polygon>
+    </svg>
+    <div class="fsplit">
+      <div><div class="fbox">Analitik çözüm</div><p>Kapalı form formül (ör. konsol kirişte <span class="m"><i>δ</i> = <i>WL</i><sup>3</sup>/3<i>EI</i></span>). Yalnızca basit geometri ve yüklemelerde mümkündür.</p></div>
+      <div><div class="fbox strong">Sayısal çözüm</div><p>Sonlu farklar, sonlu elemanlar vb. Yaklaşıktır ama karmaşık geometride de çalışır.</p></div>
+    </div>
+  </div>
+  <div class="prose">
+    <p><b>Matematiksel model</b>, problemi tanımlayan denklemler bütünüdür: denge denklemleri, malzeme yasası (ör. Hooke yasası <span class="m"><i>σ</i> = <i>Eε</i></span>) ve sınır şartları. <b>Sonlu farklar</b> türevleri komşu noktalar arasındaki farklarla yaklaşıklar ve düzgün ızgaralarda iyi çalışır. <b>Sonlu elemanlar</b> ise bölgeyi istenen şekilde elemanlara böldüğü için karmaşık geometrilerde çok daha esnektir.</p>
+  </div>
+</section>
+
+<section id="dongu">
+  <h2>Fiziksel problemin modellenmesi: döngü</h2>
+  <p class="prose">Analiz tek seferlik bir iş değildir. Sonucu her zaman “mantıklı mı?” sorusuyla kontrol ederiz ve cevaba göre farklı bir yola gireriz. Aşağıdaki düğmelerle üç senaryoyu dene.</p>
+  <figure class="panel" style="margin:0">
+    <div class="btnrow seg" role="group" aria-label="Senaryo seç" id="loopSeg">
+      <button type="button" data-k="no" aria-pressed="true">Sonuç mantıksız</button>
+      <button type="button" data-k="yes" aria-pressed="false">Sonuç mantıklı</button>
+      <button type="button" data-k="design" aria-pressed="false">Mantıklı ama tasarım yetersiz</button>
+    </div>
+    <div class="fig-scroll"><svg id="loopSvg" viewBox="0 0 660 470" role="img" aria-label="Modelleme döngüsü akış şeması" style="min-width:520px"></svg></div>
+    <p id="loopText" class="small" aria-live="polite"></p>
+  </figure>
+</section>
+
+<section id="braket">
+  <h2>Örnek: duvara civatalı konsol braket</h2>
+  <div class="prose">
+    <p>İlk örnek Bathe'nin kitabından. Çok kalın bir çelik kolona iki civatayla bağlanmış, uniform kalınlıkta bir braket var. Ucundaki pime <span class="m"><i>W</i></span> yükü asılı. İki soru soruluyor:</p>
+    <ol>
+      <li><b>AA kesitindeki eğilme momenti</b> nedir?</li>
+      <li><b>Pindeki sehim</b> (düşey yer değiştirme) ne kadardır?</li>
+    </ol>
+    <p><b>Modelleme kararı:</b> Braketi duvara ankastre bağlı bir <b>konsol kiriş</b> gibi düşünürüz. Duvar tam rijit kabul edilir; kiriş boyu <span class="m"><i>L</i> + <i>r</i><sub>N</sub></span>, kesit <span class="m"><i>h</i> × <i>t</i></span> boyutlarında bir dikdörtgendir. Bu, fiziksel problemden matematiksel modele geçişin ta kendisidir.</p>
+  </div>
+  <div style="display:grid;gap:16px">
+    <figure class="panel" style="margin:0">
+      <div class="panel-title">Gerçek parça</div>
+      <div class="fig-scroll"><svg id="bracketSvg" viewBox="0 0 560 300" role="img" aria-label="Kolona civatalı braket ve pimdeki W yükü"></svg></div>
+    </figure>
+    <figure class="panel" style="margin:0">
+      <div class="panel-title">Matematiksel model: konsol kiriş</div>
+      <div class="fig-scroll"><svg id="beamSvg" viewBox="0 0 560 300" role="img" aria-label="Ankastre konsol kiriş, uçta W yükü ve sehim δ"></svg></div>
+    </figure>
+  </div>
+  <div class="panel">
+    <div class="panel-title"><span class="tag">Hesaplayıcı</span> Değerleri değiştir; formül adım adım hesaplanır</div>
+    <div class="fields">
+      <div class="field"><label for="bW">W (N)</label><input id="bW" type="number" value="1000" step="50"></div>
+      <div class="field"><label for="bL">L (cm)</label><input id="bL" type="number" value="27.5" step="0.5"></div>
+      <div class="field"><label for="brN">r<sub>N</sub> (cm)</label><input id="brN" type="number" value="0.5" step="0.1"></div>
+      <div class="field"><label for="bh">h (cm)</label><input id="bh" type="number" value="6" step="0.5"></div>
+      <div class="field"><label for="bt">t (cm)</label><input id="bt" type="number" value="0.4" step="0.05"></div>
+      <div class="field"><label for="bE">E (N/cm²)</label><input id="bE" type="number" value="20000000" step="1000000"></div>
+      <div class="field"><label for="bnu">ν (Poisson)</label><input id="bnu" type="number" value="0.3" step="0.01"></div>
+    </div>
+    <div class="eqs" id="bOut"></div>
+    <div>
+      <div class="cap" style="margin-bottom:6px">Sehimin kaynağı</div>
+      <div id="bBar" style="display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--bg)"></div>
+      <div id="bBarLbl" class="cap mono" style="display:flex;justify-content:space-between;gap:10px;margin-top:4px;font-size:12.5px"></div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="note">
+      <p class="h">Formüldeki terimler</p>
+      <p>1. terim <span class="m"><i>W</i>(<i>L</i>+<i>r</i><sub>N</sub>)<sup>3</sup>/3<i>EI</i></span>: eğilmeden gelen sehim, bildiğin konsol kiriş formülü. 2. terim: <b>kayma (kesme) deformasyonundan</b> gelen ek sehim. <span class="m">5/6</span>, dikdörtgen kesit için <b>kayma düzeltme faktörüdür</b>; kayma gerilmesi kesitte düzgün dağılmadığı için etkin alan <span class="m">(5/6)<i>A</i></span> alınır. <span class="m"><i>I</i> = <i>th</i><sup>3</sup>/12</span> atalet momenti, <span class="m"><i>A</i> = <i>ht</i></span> kesit alanı, <span class="m"><i>G</i> = <i>E</i>/2(1+<i>ν</i>)</span> kayma modülüdür.</p>
+    </div>
+    <div class="warnbox">
+      <p class="h">Temel soru: bu model ne kadar güvenilir, ne kadar verimli?</p>
+      <p><b>Güvenilirlik:</b> Kiriş teorisi AA kesitindeki köşe yuvarlatmasında oluşan gerilme yığılmasını, civata bağlantısının esnekliğini, pim deliğini ve uçtaki geniş bölgeyi hesaba katmaz. Sehim için iyi bir tahmindir; köşedeki en büyük gerilme için yetersizdir.</p>
+      <p><b>Verimlilik:</b> Birkaç dakikada elle çözülür, çok verimlidir. Daha ayrıntılı bir soru (köşedeki tepe gerilme) daha ayrıntılı bir model ister; bu da SEM'dir. Model, sorulan soruya göre seçilir.</p>
+    </div>
+  </div>
+</section>
+
+<section id="asamalar">
+  <h2>Sonlu elemanlar analizinin üç aşaması</h2>
+  <p class="prose">ANSYS dahil her SEM yazılımında iş üç aşamada yürür. Braket örneği üzerinden:</p>
+  <div class="three">
+    <div class="stage">
+      <h3>Ön işlem</h3><span class="en">PRE-PROCESSING</span>
+      <ol>
+        <li>Geometrik modeli oluştur (katı model).</li>
+        <li>Malzeme özelliklerini tanımla: elastisite modülü <span class="m"><i>E</i></span>, Poisson oranı <span class="m"><i>ν</i></span>…</li>
+        <li>Sınır koşullarını tanımla: sabitlenen bölgeler (civata delikleri), yük uygulanan bölgeler (pim).</li>
+        <li>Sonlu elemanlar modelini oluştur: ağ örme (meshleme).</li>
+      </ol>
+    </div>
+    <div class="stage">
+      <h3>Çözüm</h3><span class="en">ANALYSIS / SOLUTION</span>
+      <ol>
+        <li>Her elemanın davranışını tanımla (eleman rijitlik matrisi).</li>
+        <li>Elemanları birleştirerek tüm modelin davranışını tanımla: <b>montaj</b> (assembly).</li>
+        <li>Ortaya çıkan denklem sistemini çöz.</li>
+      </ol>
+    </div>
+    <div class="stage">
+      <h3>Son işlem</h3><span class="en">POST-PROCESSING</span>
+      <ol>
+        <li>İstenen büyüklükleri hesapla: AA kesitindeki moment, pimdeki sehim, gerilmeler.</li>
+        <li>Sonuçları görselleştir (kontur grafikleri).</li>
+        <li>“Sonuç mantıklı mı?” diye kontrol et.</li>
+      </ol>
+    </div>
+  </div>
+  <figure class="panel" style="margin:0">
+    <div class="panel-title">Eleman ve düğüm noktası</div>
+    <div class="fig-scroll"><svg id="meshSvg" viewBox="0 0 660 230" role="img" aria-label="Braketin kolunda dörtgen elemanlardan oluşan ağ; bir eleman ve dört düğümü işaretli"></svg></div>
+    <figcaption>Ağdaki her küçük dörtgen bir <b>eleman</b>, köşelerindeki noktalar <b>düğüm noktasıdır</b>. Komşu elemanlar düğümleri paylaşır; bilinmeyen yer değiştirmeler bu düğümlerde hesaplanır.</figcaption>
+  </figure>
+  <div class="warnbox">
+    <p class="h">Sınıflandırma kaynağa göre değişebilir</p>
+    <p>Moaveni'nin kitabını izleyen anlatımlarda bölme, eleman denklemleri, montaj ve sınır şartları adımlarının hepsi “Ön İşlem Aşaması” başlığı altında; denklem sisteminin çözümü ise “Çözüm Aşaması” altında veriliyor. Giriş bölümündeki şemada ise eleman davranışı ve montaj “Çözüm aşaması”nda. İkisi de doğru: ANSYS gibi yazılımlarda eleman matrislerini ve montajı program çözüm sırasında kendisi yapar. Sınavda hangi sınıflandırmanın sorulduğuna dikkat et.</p>
+  </div>
+</section>
+
+<!-- ===================== 3. HAFTA ===================== -->
+<div class="part" id="hafta3">
+  <p class="eyebrow">Bölüm 2</p>
+  <h2>Direkt formülasyon: denklemleri doğrudan fizikten yazmak</h2>
+  <p class="lead">Direkt formülasyon SEM'in en sezgisel hâlidir. Varyasyon hesabı ya da enerji yöntemi gerekmez; yalnızca Hooke yasası ve kuvvet dengesiyle her elemanı bir yaya çeviririz. Örnek problem Moaveni'nin <i>Sonlu Elemanlar Analizi: Teorisi ve ANSYS ile Uygulamalar</i> kitabından.</p>
+</div>
+
+<section id="problem">
+  <h2>Problem: değişken kesitli çubuk</h2>
+  <div class="two" style="align-items:start">
+    <div class="prose">
+      <p>Üst ucu sabitlenmiş, alt ucunda <span class="m"><i>P</i></span> yükü taşıyan, aşağı doğru daralan bir çubuk var:</p>
+      <ul>
+        <li>üst genişlik <span class="m"><i>w</i><sub>1</sub></span>, alt genişlik <span class="m"><i>w</i><sub>2</sub></span></li>
+        <li>kalınlık <span class="m"><i>t</i></span> (sayfa düzlemine dik), uzunluk <span class="m"><i>L</i></span></li>
+        <li>elastisite modülü <span class="m"><i>E</i></span></li>
+      </ul>
+      <p><b>Amaç:</b> <span class="m"><i>P</i></span> uygulandığında çubuk boyunca farklı noktaların ne kadar yer değiştireceğini bulmak.</p>
+      <p><b>Kabul:</b> Uygulanan kuvvet çubuğun ağırlığından çok büyük olduğu için ağırlık ihmal edilir.</p>
+      <p>Çözüm beş adımda yürür. Sıra önemli, çünkü her adım bir öncekinin sonucunu kullanır:</p>
+      <ol>
+        <li>Çözüm bölgesini elemanlara böl.</li>
+        <li>Bir elemanın davranışını yaklaşık temsil eden bir çözüm öngör.</li>
+        <li>Bir eleman için denklemleri oluştur.</li>
+        <li>Elemanları birleştirerek tüm problemi temsil et (montaj).</li>
+        <li>Sınır şartlarını ve yükleri uygula.</li>
+      </ol>
+      <p>Ardından sistem çözülür ve gerilmeler hesaplanır.</p>
+    </div>
+    <figure class="panel" style="margin:0">
+      <div class="fig-scroll"><svg id="probSvg" viewBox="0 0 440 380" role="img" aria-label="Eksenel yük altında konik çubuk, w1, w2, L ve P"></svg></div>
+      <figcaption>Şekil 1.1'in yeniden çizimi: eksenel yük altında bir çubuk. <span class="m"><i>y</i></span> ekseni aşağı doğru pozitif.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="adim1">
+  <h2><span class="stepno">ADIM 1</span> Çözüm bölgesini elemanlara böl</h2>
+  <div class="prose">
+    <p>Çubuğu 4 elemana ve 5 düğüm noktasına böleriz. Sayfanın başındaki etkileşimli şekil bu adımı gösteriyor: soldaki gerçek çubuk, ortada her elemanın sabit kesitli kabul edildiği <b>basamaklı</b> çubuk, sağda her elemanın bir <b>yay</b> olduğu model.</p>
+    <p>Her düğümün tek bir bilinmeyeni vardır: düşey yer değiştirme <span class="m"><i>u</i><sub><i>i</i></sub></span>. Buna o düğümün <b>serbestlik derecesi</b> denir. <span class="m"><i>n</i></span> elemanlı tek boyutlu bir çubukta <span class="m"><i>n</i> + 1</span> düğüm, dolayısıyla <span class="m"><i>n</i> + 1</span> bilinmeyen vardır.</p>
+  </div>
+  <div class="tablewrap" style="max-width:640px;max-height:none">
+    <table>
+      <thead><tr><th>Eleman</th><th>Üst düğüm <i>i</i></th><th>Alt düğüm <i>i</i>+1</th><th>Uzunluk</th><th>Kesit</th></tr></thead>
+      <tbody id="connTable"></tbody>
+    </table>
+  </div>
+  <p class="cap">Bu tabloya <b>bağlantı tablosu</b> (connectivity) denir. Montaj adımında hangi elemanın global matriste nereye yazılacağını bu tablo belirler.</p>
+</section>
+
+<section id="adim2">
+  <h2><span class="stepno">ADIM 2</span> Eleman davranışı: çubuk aslında bir yaydır</h2>
+  <div class="prose">
+    <p><b>Varsayımlar:</b> kesit alanı <span class="m"><i>A</i></span>, uzunluk <span class="m"><i>l</i></span>, kuvvet <span class="m"><i>F</i></span>. Mukavemetten bildiğimiz üç denklemi yan yana koyalım:</p>
+  </div>
+  <div class="panel eqs">
+    <div class="eq"><span class="lbl">Uzuvdaki ortalama gerilme</span><span class="m"><i>σ</i> = <span class="frac"><span><i>F</i></span><span><i>A</i></span></span></span><span class="no">(1.1)</span></div>
+    <div class="eq"><span class="lbl">Ortalama birim şekil değiştirme</span><span class="m"><i>ε</i> = <span class="frac"><span>Δ<i>l</i></span><span><i>l</i></span></span></span><span class="no">(1.2)</span></div>
+    <div class="eq"><span class="lbl">Hooke yasası</span><span class="m"><i>σ</i> = <i>E</i><i>ε</i></span><span class="no">(1.3)</span></div>
+    <div class="eq"><span class="lbl">(1.1) ve (1.2)'yi (1.3)'e koy: <span class="m"><span class="frac"><span><i>F</i></span><span><i>A</i></span></span> = <i>E</i> <span class="frac"><span>Δ<i>l</i></span><span><i>l</i></span></span></span></span><span class="m"><i>F</i> = <span style="font-size:1.25em">(</span><span class="frac"><span><i>AE</i></span><span><i>l</i></span></span><span style="font-size:1.25em">)</span> Δ<i>l</i></span><span class="no">(1.4)</span></div>
+    <div class="eq"><span class="lbl">Bu tam olarak yay denklemi <span class="m"><i>F</i> = <i>k x</i></span>. Yayın eşdeğer rijitliği:</span><span class="m"><i>k</i><sub>eşd</sub> = <span class="frac"><span><i>AE</i></span><span><i>l</i></span></span></span><span class="no">(1.5)</span></div>
+  </div>
+
+  <figure class="panel" style="margin:0">
+    <div class="panel-title"><span class="tag">Etkileşimli</span> Çubuk = yay</div>
+    <div class="two" style="align-items:center">
+      <div class="fig-scroll"><svg id="springSvg" viewBox="0 0 420 330" role="img" aria-label="Çubuk ve eşdeğer yay, aynı kuvvetle aynı miktar uzar"></svg></div>
+      <div style="display:grid;gap:14px">
+        <div class="ctl"><label for="spA">Kesit alanı A <output id="spAo">100 mm²</output></label><input type="range" id="spA" min="20" max="400" step="10" value="100"></div>
+        <div class="ctl"><label for="spL">Uzunluk l <output id="spLo">400 mm</output></label><input type="range" id="spL" min="100" max="1000" step="50" value="400"></div>
+        <div class="ctl"><label for="spF">Kuvvet F <output id="spFo">10 kN</output></label><input type="range" id="spF" min="0" max="40" step="1" value="10"></div>
+        <div class="field"><label for="spM">Malzeme</label>
+          <select id="spM"><option value="200000">Çelik · E = 200 GPa</option><option value="110000">Titanyum · E = 110 GPa</option><option value="70000">Alüminyum · E = 70 GPa</option></select></div>
+        <dl class="readout">
+          <div><dt>k = AE / l</dt><dd id="spK">—</dd></div>
+          <div><dt>Δl = F / k</dt><dd id="spD">—</dd></div>
+          <div><dt>σ = F / A</dt><dd id="spS">—</dd></div>
+        </dl>
+      </div>
+    </div>
+    <figcaption>Kalın çubuk (büyük <i>A</i>) zor uzar: rijitlik artar. Uzun çubuk (büyük <i>l</i>) kolay uzar: rijitlik azalır. Çelik, alüminyumdan yaklaşık üç kat rijittir. Şekildeki uzama görünür olsun diye abartılmıştır.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <p><b>Konik eleman ne olacak?</b> Bizim elemanlarımızın kesiti üstten alta değişiyor. Basit bir kabul yaparız: elemanın kesiti, iki ucundaki kesitlerin <b>ortalamasıdır</b>. Yayın uzaması da alt düğümün yer değiştirmesi eksi üst düğümünkidir:</p>
+  </div>
+  <figure class="panel" style="margin:0">
+    <div class="fig-scroll"><svg id="avgSvg" viewBox="0 0 640 220" role="img" aria-label="Konik eleman, ortalama kesitli dikdörtgen elemana ve yaya dönüşüyor"></svg></div>
+  </figure>
+  <div class="panel eqs">
+    <div class="eq"><span class="m"><i>f</i> = <i>k</i><sub>eşd</sub>(<i>u</i><sub><i>i</i>+1</sub> − <i>u</i><sub><i>i</i></sub>) = <span class="frac"><span><i>A</i><sub>ort</sub><i>E</i></span><span><i>l</i></span></span>(<i>u</i><sub><i>i</i>+1</sub> − <i>u</i><sub><i>i</i></sub>) = <span class="frac"><span>(<i>A</i><sub><i>i</i>+1</sub> + <i>A</i><sub><i>i</i></sub>)<i>E</i></span><span>2<i>l</i></span></span>(<i>u</i><sub><i>i</i>+1</sub> − <i>u</i><sub><i>i</i></sub>)</span><span class="no">(1.6)</span></div>
+    <div class="eq"><span class="lbl">Eleman eşdeğer rijitliği</span><span class="m"><i>k</i><sub>eşd</sub> = <span class="frac"><span>(<i>A</i><sub><i>i</i>+1</sub> + <i>A</i><sub><i>i</i></sub>)<i>E</i></span><span>2<i>l</i></span></span></span><span class="no">(1.7)</span></div>
+  </div>
+  <p class="prose">Problemde 4 eleman var, yani 4 yay: <span class="m"><i>k</i><sub>1</sub>, <i>k</i><sub>2</sub>, <i>k</i><sub>3</sub>, <i>k</i><sub>4</sub></span>. Artık konik çubuğu unutup seri bağlı dört yayı çözüyoruz.</p>
+</section>
+
+<section id="denge">
+  <h2>Serbest cisim diyagramı ve denge denklemleri</h2>
+  <div class="prose">
+    <p>Yayların birbirine nasıl bağlandığını denklem olarak yazmak için her düğümü ayrı ayrı “keser” ve üzerine etkiyen kuvvetleri çizeriz. Kural basit: <b>uzayan bir yay, bağlı olduğu iki düğümü kendine doğru çeker.</b> Bir düğümün üstündeki yay onu yukarı, altındaki yay aşağı çeker. Denge için yukarı ve aşağı kuvvetler eşit olmalıdır.</p>
+    <p>Bir düğüme tıkla: serbest cisim diyagramını, denge denklemini ve matristeki karşılığını gör.</p>
+  </div>
+  <figure class="panel" style="margin:0">
+    <div class="nodex">
+      <div class="fig-scroll"><svg id="chainSvg" viewBox="0 0 200 430" role="img" aria-label="Beş düğümlü yay zinciri; düğümler tıklanabilir" style="max-width:200px;margin:0 auto"></svg></div>
+      <div style="display:grid;gap:14px;align-content:start;min-width:0">
+        <div class="two" style="align-items:center">
+          <div class="fig-scroll"><svg id="fbdSvg" viewBox="0 0 300 250" role="img" aria-label="Seçili düğümün serbest cisim diyagramı"></svg></div>
+          <p id="fbdText" class="small" aria-live="polite"></p>
+        </div>
+        <div class="eqlist" id="eqList"></div>
+      </div>
+    </div>
+  </figure>
+  <p class="prose">Not: <span class="m"><i>R</i><sub>1</sub></span> mesnetteki <b>tepki kuvveti</b> (bilinmiyor), <span class="m"><i>P</i></span> ise <b>dış kuvvet</b> (biliniyor). Denklemleri bilinmeyenlere göre düzenleyince (1.9), sonra matris formuna geçince (1.10) elde edilir:</p>
+  <div class="panel" style="gap:10px">
+    <div class="scroll"><div id="sys110"></div></div>
+    <div class="eq" style="border:0;padding:0"><span class="lbl">Matris formu</span><span class="no">(1.10)</span></div>
+  </div>
+  <div class="prose">
+    <p>Tepki ve yükü ayırarak yazarsak (1.11), kısaca:</p>
+  </div>
+  <div class="panel eqs">
+    <div class="eq"><span class="m">{<i>R</i>} = [<i>K</i>]{<i>u</i>} − {<i>F</i>}</span><span class="no">(1.12)</span></div>
+    <div class="eq"><span class="m" style="white-space:normal">{Reaksiyon matrisi} = [Rijitlik matrisi]{Yer değişim matrisi} − {Yük matrisi}</span><span class="no">(1.13)</span></div>
+  </div>
+  <div class="note">
+    <p class="h">Kelimeler</p>
+    <p><b>[K] rijitlik matrisi:</b> yapının ne kadar “sert” olduğunu ve düğümlerin birbirine nasıl bağlandığını taşır. <b>{u} yer değiştirme vektörü:</b> aradığımız bilinmeyenler. <b>{F} yük vektörü:</b> bildiğimiz dış kuvvetler. <b>{R} reaksiyon vektörü:</b> mesnetlerin uyguladığı, başta bilinmeyen kuvvetler.</p>
+  </div>
+</section>
+
+<section id="adim3">
+  <h2><span class="stepno">ADIM 3</span> Bir eleman için denklemler</h2>
+  <div class="prose">
+    <p>Her denklemi elle yazmak yerine işi tek bir elemanın denklemine indiririz; böylece her eleman için aynı kalıbı tekrar kullanırız. Elemanın 2 düğümü, her düğümün 1 yer değiştirmesi vardır. Elemanın düğümlerine etkiyen kuvvetler (aşağı yön pozitif):</p>
+  </div>
+  <div class="panel eqs">
+    <div class="eq"><span class="m"><i>f</i><sub><i>i</i></sub> = <i>k</i><sub>eşd</sub>(<i>u</i><sub><i>i</i></sub> − <i>u</i><sub><i>i</i>+1</sub>) &nbsp;&nbsp;&nbsp; <i>f</i><sub><i>i</i>+1</sub> = <i>k</i><sub>eşd</sub>(<i>u</i><sub><i>i</i>+1</sub> − <i>u</i><sub><i>i</i></sub>)</span><span class="no">(1.14)</span></div>
+    <div class="eq"><div class="sys"><div class="bm vec" style="grid-template-columns:auto"><span><i>f</i><sub><i>i</i></sub></span><span><i>f</i><sub><i>i</i>+1</sub></span></div><span class="op">=</span><div class="bm" style="grid-template-columns:repeat(2,auto)"><span><i>k</i><sub>eşd</sub></span><span>−<i>k</i><sub>eşd</sub></span><span>−<i>k</i><sub>eşd</sub></span><span><i>k</i><sub>eşd</sub></span></div><div class="bm vec" style="grid-template-columns:auto"><span><i>u</i><sub><i>i</i></sub></span><span><i>u</i><sub><i>i</i>+1</sub></span></div></div><span class="no">(1.15)</span></div>
+  </div>
+  <figure class="panel" style="margin:0">
+    <div class="panel-title"><span class="tag">Etkileşimli</span> Düğümleri hareket ettir, kuvvetleri izle</div>
+    <div class="two" style="align-items:center">
+      <div class="fig-scroll"><svg id="elemSvg" viewBox="0 0 420 320" role="img" aria-label="İki düğümlü yay elemanı, düğüm kuvvetleri okla gösteriliyor"></svg></div>
+      <div style="display:grid;gap:14px;min-width:0">
+        <div class="ctl"><label for="eUi"><span>u<sub>i</sub> (üst düğüm)</span> <output id="eUio">0.5 mm</output></label><input type="range" id="eUi" min="0" max="2" step="0.1" value="0.5"></div>
+        <div class="ctl"><label for="eUj"><span>u<sub>i+1</sub> (alt düğüm)</span> <output id="eUjo">1.5 mm</output></label><input type="range" id="eUj" min="0" max="2" step="0.1" value="1.5"></div>
+        <div class="scroll"><div id="elemMat"></div></div>
+        <p id="elemText" class="small" aria-live="polite"></p>
+      </div>
+    </div>
+    <figcaption>Örnekte <span class="m"><i>k</i><sub>eşd</sub> = 500 N/mm</span>. İki kaydırıcıyı aynı değere getir: yay uzamaz, iki kuvvet de sıfır olur.</figcaption>
+  </figure>
+  <div class="note">
+    <p class="h">Eleman rijitlik matrisinin üç özelliği</p>
+    <p><b>Simetriktir:</b> <span class="m"><i>k</i><sub>12</sub> = <i>k</i><sub>21</sub></span>. <b>Her satırın toplamı sıfırdır:</b> iki düğüm aynı miktarda yer değiştirirse (katı cisim ötelenmesi) yay uzamaz ve kuvvet oluşmaz. <b>Tekildir</b> (determinantı sıfır): tek başına, mesnetsiz bir eleman için yer değiştirme bulunamaz. Bu son özellik 5. adımda sınır şartına neden ihtiyaç duyduğumuzu açıklar.</p>
+  </div>
+</section>
+
+<section id="adim4">
+  <h2><span class="stepno">ADIM 4</span> Elemanları birleştir: montaj</h2>
+  <div class="prose">
+    <p>(1.15) denklemini her elemana uygulayıp eleman matrislerini bir araya getirince <b>global rijitlik matrisi</b> oluşur. Her 2×2 eleman matrisi önce 5×5 boyutuna genişletilir: elemanın bağladığı düğümlerin satır ve sütunlarına yazılır, gerisi sıfırdır. Sonra bu genişletilmiş matrisler toplanır:</p>
+    <p style="text-align:center"><span class="m">[<i>K</i>]<sup>(G)</sup> = [<i>K</i>]<sup>(1G)</sup> + [<i>K</i>]<sup>(2G)</sup> + [<i>K</i>]<sup>(3G)</sup> + [<i>K</i>]<sup>(4G)</sup></span></p>
+    <p><b>Pratik kural:</b> <span class="m"><i>e</i></span> elemanı <span class="m"><i>a</i></span> ve <span class="m"><i>b</i></span> düğümlerini bağlıyorsa, <span class="m">+<i>k</i><sub><i>e</i></sub></span> değerini <span class="m">(<i>a</i>,<i>a</i>)</span> ve <span class="m">(<i>b</i>,<i>b</i>)</span> hücrelerine, <span class="m">−<i>k</i><sub><i>e</i></sub></span> değerini <span class="m">(<i>a</i>,<i>b</i>)</span> ve <span class="m">(<i>b</i>,<i>a</i>)</span> hücrelerine <b>ekle</b>. Aynı hücreye birden fazla eleman yazıyorsa değerler toplanır.</p>
+  </div>
+  <figure class="panel" style="margin:0">
+    <div class="panel-title"><span class="tag">Etkileşimli</span> Elemanları tek tek ekle</div>
+    <div id="asm1" class="asm"></div>
+  </figure>
+  <p class="prose">Dört eleman eklendiğinde ortaya çıkan matris (1.16) denklemidir. Köşegendeki <span class="m"><i>k</i><sub>1</sub> + <i>k</i><sub>2</sub></span> gibi toplamlar, o düğümün iki yaya birden bağlı olmasından gelir. Matris <b>bant</b> yapıdadır: sıfır olmayan değerler köşegen çevresinde toplanır, çünkü her düğüm yalnızca komşusuna bağlıdır.</p>
+</section>
+
+<section id="adim5">
+  <h2><span class="stepno">ADIM 5</span> Sınır şartlarını ve yükleri uygula</h2>
+  <div class="prose">
+    <p>Çubuğun üst noktası sabit, yani <b>sınır şartı</b> <span class="m"><i>u</i><sub>1</sub> = 0</span>. Yük vektörüne de dış kuvvet <span class="m"><i>P</i></span> 5. düğümde yazılır. Sınır şartı uygulanmazsa <span class="m">[<i>K</i>]</span> tekildir: hiçbir yeri tutulmayan çubuk bütün olarak serbestçe ötelenebilir ve sonsuz sayıda çözüm olur.</p>
+  </div>
+  <figure class="panel" style="margin:0">
+    <div class="seg" role="group" aria-label="Sınır şartı gösterimi" id="bcSeg">
+      <button type="button" data-k="raw" aria-pressed="false">Ham sistem (1.10)</button>
+      <button type="button" data-k="row" aria-pressed="true">1. satırı değiştir (1.17)</button>
+      <button type="button" data-k="del" aria-pressed="false">Satır ve sütunu sil</button>
+    </div>
+    <div class="scroll"><div id="bcSys"></div></div>
+    <p id="bcText" class="small" aria-live="polite"></p>
+  </figure>
+  <div class="warnbox">
+    <p class="h">Ara gösterime dikkat</p>
+    <p>Bazı ders notlarında 1. satır tamamen sıfır yazılmış ama sağ tarafta hâlâ <span class="m">−<i>R</i><sub>1</sub></span> duruyor. Bu bir ara gösterimdir. Doğru son hâli (1.17) denklemidir: 1. satır <span class="m">[1 0 0 0 0]</span>, sağ taraf <span class="m">0</span>. Böylece 1. denklem doğrudan <span class="m"><i>u</i><sub>1</sub> = 0</span> olur. Katı cisimler mekaniğinde SEM formülasyonu daima şu genel biçime dönüştürülür:</p>
+    <p style="text-align:center"><b>[Rijitlik matrisi]{Yer değişim matrisi} = {Yük matrisi}</b></p>
+  </div>
+</section>
+
+<section id="coz">
+  <h2>Çözüm ve son işlem: gerilmeler</h2>
+  <div class="prose">
+    <p>Sınır şartı uygulanmış sistem sıradan bir lineer denklem takımıdır: <span class="m">[<i>K</i>]{<i>u</i>} = {<i>F</i>}</span>. Bilgisayar bunu Gauss eliminasyonu gibi bir yöntemle çözer ve düğüm yer değiştirmelerini verir. Sonra iki büyüklük daha hesaplanır:</p>
+  </div>
+  <div class="panel eqs">
+    <div class="eq"><span class="lbl">Her elemandaki gerilme (son işlem)</span><span class="m"><i>σ</i><sup>(<i>e</i>)</sup> = <i>E</i> <i>ε</i> = <i>E</i> <span class="frac"><span><i>u</i><sub><i>i</i>+1</sub> − <i>u</i><sub><i>i</i></sub></span><span><i>l</i></span></span></span><span class="no">(1.2)+(1.3)</span></div>
+    <div class="eq"><span class="lbl">Mesnet tepkisi: orijinal (1.10) sisteminin 1. satırı</span><span class="m">−<i>R</i><sub>1</sub> = <i>k</i><sub>1</sub><i>u</i><sub>1</sub> − <i>k</i><sub>1</sub><i>u</i><sub>2</sub> &nbsp;⇒&nbsp; <i>R</i><sub>1</sub> = <i>k</i><sub>1</sub><i>u</i><sub>2</sub></span><span class="no">(1.12)</span></div>
+  </div>
+  <p class="prose">Tepkiyi bulmak için sınır şartı uygulanmamış <b>orijinal</b> matrisi kullanırız; çünkü 1. satırı değiştirdiğimizde o satırdaki bilgiyi bilerek silmiştik. Sonuçların gerçek çubukla karşılaştırması için aşağıdaki <a href="#deney">yakınsama deneyine</a> bak. Şimdi aynı beş adımı sayılarla bir örnekte uygulayalım.</p>
+</section>
+
+<section id="plaka">
+  <h2>Çözümlü örnek: ortası boşaltılmış çelik plaka</h2>
+  <div class="prose">
+    <p><b>Problem:</b> Çelik bir plaka şekildeki gibi eksenel bir yüke maruzdur. Plaka boyunca oluşacak yer değişimlerini ve gerilmeleri yaklaşık olarak belirleyiniz. Kalınlık <span class="m"><i>t</i> = 1/16 in</span>, elastisite modülü <span class="m"><i>E</i> = 29 × 10<sup>6</sup> lb/in²</span>.</p>
+    <p>Değerleri değiştirip bütün adımların nasıl güncellendiğini izleyebilirsin. Varsayılan değerler klasik ders örneğidir.</p>
+  </div>
+  <div class="panel">
+    <div class="fields">
+      <div class="field"><label for="pP">P (lb)</label><input id="pP" type="number" value="800" step="50"></div>
+      <div class="field"><label for="pT">t (in)</label><select id="pT"><option value="0.03125">1/32</option><option value="0.0625" selected>1/16</option><option value="0.125">1/8</option><option value="0.25">1/4</option></select></div>
+      <div class="field"><label for="pE">E (lb/in²)</label><input id="pE" type="number" value="29000000" step="1000000"></div>
+      <div class="field"><label for="pD">Boşluk yüksekliği (in)</label><input id="pD" type="number" value="1" step="0.25" min="0" max="4.5"></div>
+    </div>
+    <div class="btnrow"><button type="button" class="btn" id="pReset">Slayttaki değerlere dön</button></div>
+    <p class="swipe">Şekli yana kaydırarak tamamını gör.</p>
+    <div class="fig-scroll"><svg id="plateSvg" viewBox="0 0 720 410" role="img" aria-label="Ortası boşaltılmış plaka, elemanlar gerilmeye göre renkli"></svg></div>
+    <div class="cbar" aria-hidden="true"><span id="pSmin">—</span><i></i><span id="pSmax">—</span></div>
+    <figcaption class="cap">Plaka dört bölgeye ayrılır. (1) boşluğun solundaki tam genişlik, (2) ve (3) boşluğun üstü ve altı, (4) sağdaki tam genişlik. Renkler son adımda bulunan eleman gerilmeleridir.</figcaption>
+  </div>
+
+  <h3>1. Modelleme: dört yay, dört düğüm</h3>
+  <figure class="panel" style="margin:0">
+    <div class="fig-scroll"><svg id="netSvg" viewBox="0 0 720 180" role="img" aria-label="Yay modeli: k1, paralel k2 ve k3, k4"></svg></div>
+    <figcaption>(2) ve (3) elemanları aynı iki düğümü (2 ve 3) bağlar: <b>paralel</b> yaylardır. Konik çubuktan farkı budur ve montajda önemlidir.</figcaption>
+  </figure>
+
+  <h3>2. Her eleman için eşdeğer rijitlik</h3>
+  <div class="panel eqs" id="pK"></div>
+
+  <h3>3. Montaj</h3>
+  <figure class="panel" style="margin:0">
+    <div id="asm2" class="asm"></div>
+  </figure>
+
+  <h3>4. Sınır şartı (<span class="m"><i>u</i><sub>1</sub> = 0</span>), yük ve çözüm</h3>
+  <div class="panel" style="gap:12px">
+    <div class="scroll"><div id="pSys"></div></div>
+  </div>
+
+  <h3>5. Son işlem: her elemandaki gerilme</h3>
+  <div class="panel eqs" id="pS"></div>
+
+  <div class="note">
+    <p class="h">Sonuç mantıklı mı? Elle kontrol</p>
+    <div id="pCheck" style="display:grid;gap:6px"></div>
+  </div>
+</section>
+
+<!-- ===================== PEKİŞTİR ===================== -->
+<div class="part" id="pekistir">
+  <p class="eyebrow">Pekiştir</p>
+  <h2>Kendin dene, kendini sına</h2>
+</div>
+
+<section id="deney">
+  <h2>Yakınsama deneyi: eleman sayısını artır</h2>
+  <div class="prose">
+    <p>Konik çubuğun analitik (tam) çözümü bilinir, çünkü her kesitteki kuvvet <span class="m"><i>P</i></span>'dir ve uzamalar toplanabilir:</p>
+    <p style="text-align:center"><span class="m"><i>u</i>(<i>y</i>) = <span class="frac"><span><i>PL</i></span><span><i>Et</i>(<i>w</i><sub>2</sub> − <i>w</i><sub>1</sub>)</span></span> ln<span style="font-size:1.25em">(</span>1 + <span class="frac"><span>(<i>w</i><sub>2</sub> − <i>w</i><sub>1</sub>)<i>y</i></span><span><i>w</i><sub>1</sub><i>L</i></span></span><span style="font-size:1.25em">)</span></span></p>
+    <p>Bu sayede SEM sonucunun ne kadar doğru olduğunu ölçebiliriz. Kaydırıcıyla eleman sayısını artır: düğüm yer değiştirmeleri tam çözüme yaklaşır, basamaklı gerilme grafiği gerçek eğriye oturur. Giriş bölümündeki “ağın kabul edilebilir olması gerekir” dezavantajının somut hâli budur.</p>
+  </div>
+  <div class="panel">
+    <div class="controls">
+      <div class="ctl" style="flex-basis:280px"><label for="labN">Eleman sayısı (n) <output id="labNo">4</output></label><input type="range" id="labN" min="1" max="24" value="4"></div>
+    </div>
+    <details>
+      <summary class="cap" style="cursor:pointer">Çubuk özelliklerini değiştir</summary>
+      <div class="fields" style="margin-top:10px">
+        <div class="field"><label for="lw1">w₁ (in)</label><input id="lw1" type="number" value="2" step="0.1" min="0.1"></div>
+        <div class="field"><label for="lw2">w₂ (in)</label><input id="lw2" type="number" value="1" step="0.1" min="0.1"></div>
+        <div class="field"><label for="lt">t (in)</label><input id="lt" type="number" value="0.125" step="0.005" min="0.001"></div>
+        <div class="field"><label for="lL">L (in)</label><input id="lL" type="number" value="10" step="0.5" min="0.1"></div>
+        <div class="field"><label for="lE">E (psi)</label><input id="lE" type="number" value="10400000" step="100000" min="1"></div>
+        <div class="field"><label for="lP">P (lb)</label><input id="lP" type="number" value="1000" step="50"></div>
+      </div>
+    </details>
+    <dl class="readout">
+      <div><dt>Uçta SEM</dt><dd id="labFem">—</dd></div>
+      <div><dt>Uçta tam çözüm</dt><dd id="labEx">—</dd></div>
+      <div><dt>Uçtaki hata</dt><dd id="labErr">—</dd></div>
+      <div><dt>En büyük gerilme · SEM / tam</dt><dd id="labSig">—</dd></div>
+    </dl>
+    <div class="two">
+      <div style="display:grid;gap:6px;min-width:0">
+        <div class="cap"><b>Yer değiştirme u(y)</b> · <span style="color:var(--accent)">●</span> SEM düğümleri &nbsp; <span style="color:var(--muted)">━</span> tam çözüm</div>
+        <div class="fig-scroll"><svg id="plotU" viewBox="0 0 440 280" role="img" aria-label="Yer değiştirme grafiği"></svg></div>
+      </div>
+      <div style="display:grid;gap:6px;min-width:0">
+        <div class="cap"><b>Gerilme σ(y)</b> · <span style="color:var(--accent)">━</span> SEM (eleman içinde sabit) &nbsp; <span style="color:var(--muted)">━</span> tam çözüm</div>
+        <div class="fig-scroll"><svg id="plotS" viewBox="0 0 440 280" role="img" aria-label="Gerilme grafiği"></svg></div>
+      </div>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Düğüm</th><th class="n">y (in)</th><th class="n">u SEM (in)</th><th class="n">u tam (in)</th><th class="n">Hata</th></tr></thead>
+        <tbody id="labTable"></tbody>
+      </table>
+    </div>
+    <p class="cap">Gözlem: SEM yer değiştirmeleri düğümlerde çok iyidir; gerilme ise her elemanda sabit çıkar, bu yüzden basamaklıdır. Gerilmede iyi sonuç için daha sık ağ gerekir. n = 4 için uç yer değiştirmesi 0.005317 in, Moaveni'nin kitabındaki değerle aynıdır.</p>
+  </div>
+</section>
+
+<section id="test">
+  <h2>Kendini test et</h2>
+  <p class="prose">Her soruda bir seçeneğe tıkla; doğru cevap ve açıklaması hemen görünür.</p>
+  <div class="score"><span id="qScore">0 / 0 cevaplandı</span><button type="button" class="btn" id="qReset">Testi sıfırla</button></div>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<section id="ozet">
+  <h2>Formül kartı</h2>
+  <div class="card">
+    <div><span class="k">(1.1) gerilme</span><span class="m"><i>σ</i> = <i>F</i> / <i>A</i></span></div>
+    <div><span class="k">(1.2) birim şekil değiştirme</span><span class="m"><i>ε</i> = Δ<i>l</i> / <i>l</i></span></div>
+    <div><span class="k">(1.3) Hooke yasası</span><span class="m"><i>σ</i> = <i>Eε</i></span></div>
+    <div><span class="k">(1.4)–(1.5) çubuk = yay</span><span class="m"><i>F</i> = (<i>AE</i>/<i>l</i>)Δ<i>l</i>, &nbsp;<i>k</i><sub>eşd</sub> = <i>AE</i>/<i>l</i></span></div>
+    <div><span class="k">(1.7) konik eleman</span><span class="m"><i>k</i><sub>eşd</sub> = (<i>A</i><sub><i>i</i></sub> + <i>A</i><sub><i>i</i>+1</sub>)<i>E</i> / 2<i>l</i></span></div>
+    <div><span class="k">(1.15) eleman matrisi</span><span class="m">[<i>K</i>]<sup>(<i>e</i>)</sup> = <i>k</i><sub><i>e</i></sub> [ 1 −1 ; −1 1 ]</span></div>
+    <div><span class="k">(1.16) montaj</span><span class="m">[<i>K</i>]<sup>(G)</sup> = Σ<sub><i>e</i></sub> [<i>K</i>]<sup>(<i>e</i>G)</sup></span></div>
+    <div><span class="k">(1.12) genel denklem</span><span class="m">{<i>R</i>} = [<i>K</i>]{<i>u</i>} − {<i>F</i>}</span></div>
+    <div><span class="k">(1.17) sınır şartı sonrası</span><span class="m">[<i>K</i>]{<i>u</i>} = {<i>F</i>}, &nbsp;<i>u</i><sub>1</sub> = 0</span></div>
+    <div><span class="k">son işlem</span><span class="m"><i>σ</i><sup>(<i>e</i>)</sup> = <i>E</i>(<i>u</i><sub><i>i</i>+1</sub> − <i>u</i><sub><i>i</i></sub>)/<i>l</i></span></div>
+    <div><span class="k">seri / paralel yay</span><span class="m">1/<i>k</i> = Σ 1/<i>k</i><sub><i>i</i></sub> &nbsp;·&nbsp; <i>k</i> = Σ <i>k</i><sub><i>i</i></sub></span></div>
+    <div><span class="k">braket (Bathe)</span><span class="m"><i>M</i> = <i>WL</i>, &nbsp;<i>δ</i> = <i>WL</i>′<sup>3</sup>/3<i>EI</i> + <i>WL</i>′/(5/6)<i>AG</i></span><span class="cap"><i>L</i>′ = <i>L</i> + <i>r</i><sub>N</sub>, <i>I</i> = <i>th</i>³/12, <i>G</i> = <i>E</i>/2(1+<i>ν</i>)</span></div>
+  </div>
+
+  <h3 style="margin-top:12px">Terimler sözlüğü</h3>
+  <div class="tablewrap" style="max-height:none">
+    <table class="gloss">
+      <thead><tr><th>Türkçe</th><th>İngilizce</th><th>Anlamı</th></tr></thead>
+      <tbody>
+        <tr><td>Sonlu eleman</td><td>finite element</td><td>Bölgenin bölündüğü küçük, basit parça</td></tr>
+        <tr><td>Düğüm noktası</td><td>node</td><td>Elemanların birleştiği, bilinmeyenlerin hesaplandığı nokta</td></tr>
+        <tr><td>Serbestlik derecesi</td><td>degree of freedom (DOF)</td><td>Bir düğümün bağımsız hareket sayısı; 1B çubukta 1</td></tr>
+        <tr><td>Ağ örme, meshleme</td><td>meshing</td><td>Geometriyi elemanlara bölme işlemi</td></tr>
+        <tr><td>Rijitlik matrisi</td><td>stiffness matrix</td><td>Kuvvet ile yer değiştirmeyi bağlayan matris</td></tr>
+        <tr><td>Eşdeğer rijitlik</td><td>equivalent stiffness</td><td>Bir elemanın yay sabiti, <i>AE</i>/<i>l</i></td></tr>
+        <tr><td>Montaj, birleştirme</td><td>assembly</td><td>Eleman matrislerinden global matrisi kurma</td></tr>
+        <tr><td>Sınır şartı</td><td>boundary condition</td><td>Bilinen yer değiştirme veya kuvvet (ör. <i>u</i>₁ = 0)</td></tr>
+        <tr><td>Tepki kuvveti</td><td>reaction force</td><td>Mesnetin uyguladığı kuvvet (<i>R</i>₁)</td></tr>
+        <tr><td>Yer değiştirme</td><td>displacement</td><td>Bir noktanın konumundaki değişim (<i>u</i>)</td></tr>
+        <tr><td>Gerilme</td><td>stress</td><td>Birim alana düşen iç kuvvet (<i>σ</i>)</td></tr>
+        <tr><td>Birim şekil değiştirme</td><td>strain</td><td>Uzamanın ilk boya oranı (<i>ε</i>)</td></tr>
+        <tr><td>Elastisite modülü</td><td>Young's modulus</td><td>Malzemenin sertliği (<i>E</i>)</td></tr>
+        <tr><td>Kayma modülü</td><td>shear modulus</td><td><i>G</i> = <i>E</i>/2(1+<i>ν</i>)</td></tr>
+        <tr><td>Sehim</td><td>deflection</td><td>Kirişin yük altındaki çökmesi (<i>δ</i>)</td></tr>
+        <tr><td>Konsol (ankastre) kiriş</td><td>cantilever beam</td><td>Bir ucu tamamen sabit kiriş</td></tr>
+        <tr><td>Ön işlem / Çözüm / Son işlem</td><td>pre-processing / solution / post-processing</td><td>Analizin üç aşaması</td></tr>
+        <tr><td>Yakınsama</td><td>convergence</td><td>Ağ sıklaştıkça sonucun tam çözüme yaklaşması</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>Kaynak kitaplar: S. Moaveni (çev. A. O. Ayhan), <i>Sonlu Elemanlar Analizi: Teorisi ve ANSYS ile Uygulamalar</i>, Palme, 2015 · K. J. Bathe, <i>Finite Element Procedures in Engineering Analysis</i>.</p>
+  <p>Şekiller bu sayfa için yeniden çizilmiştir; bütün sayısal sonuçlar sayfa içinde hesaplanır.</p>
+</footer>
+</main>
+</div>
+<script>
+(() => {
+'use strict';
+const NS = 'http://www.w3.org/2000/svg';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+/* ---------------- yardımcılar ---------------- */
+function S(tag, a, p) {
+  const e = document.createElementNS(NS, tag);
+  if (a) for (const k in a) { const v = a[k]; if (v == null) continue; if (k === 'text') e.textContent = v; else e.setAttribute(k, v); }
+  if (p) p.appendChild(e);
+  return e;
+}
+const clear = n => { while (n.firstChild) n.removeChild(n.firstChild); };
+const HALO = 'paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round;';
+function T(p, x, y, s, o = {}) {
+  const st = `fill:${o.fill || 'var(--ink)'};font-size:${o.size || 14}px;` + (o.weight ? `font-weight:${o.weight};` : '') + (o.halo ? HALO : '') + (o.style || '');
+  const a = { x, y, style: st, text: s };
+  if (o.anchor) a['text-anchor'] = o.anchor;
+  if (o.cls) a.class = o.cls;
+  return S('text', a, p);
+}
+/* ana metin + alt indis (tspan) */
+function T2(p, x, y, main, subtxt, o = {}) {
+  const t = T(p, x, y, '', o);
+  S('tspan', { text: main }, t);
+  S('tspan', { text: subtxt, dy: 4, style: `font-size:${Math.round((o.size || 14) * 0.7)}px` }, t);
+  return t;
+}
+const Ln = (p, x1, y1, x2, y2, st) => S('line', { x1, y1, x2, y2, style: st || 'stroke:var(--ink);stroke-width:1.5' }, p);
+function arrow(p, x1, y1, x2, y2, color = 'var(--ink)', w = 2, head = 10) {
+  const g = S('g', null, p);
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  const bx = x2 - head * Math.cos(ang), by = y2 - head * Math.sin(ang);
+  Ln(g, x1, y1, bx, by, `stroke:${color};stroke-width:${w}`);
+  const hw = head * 0.48, px = -Math.sin(ang) * hw, py = Math.cos(ang) * hw;
+  S('polygon', { points: `${x2},${y2} ${bx + px},${by + py} ${bx - px},${by - py}`, style: `fill:${color}` }, g);
+  return g;
+}
+function polyArrow(p, pts, color, w = 2, head = 10) {
+  const g = S('g', null, p);
+  const n = pts.length, [xa, ya] = pts[n - 2], [xb, yb] = pts[n - 1];
+  const ang = Math.atan2(yb - ya, xb - xa);
+  const bx = xb - head * Math.cos(ang), by = yb - head * Math.sin(ang);
+  const q = pts.slice(0, n - 1).concat([[bx, by]]);
+  S('polyline', { points: q.map(v => v.join(',')).join(' '), style: `fill:none;stroke:${color};stroke-width:${w};stroke-linejoin:round` }, g);
+  const hw = head * 0.48, px = -Math.sin(ang) * hw, py = Math.cos(ang) * hw;
+  S('polygon', { points: `${xb},${yb} ${bx + px},${by + py} ${bx - px},${by - py}`, style: `fill:${color}` }, g);
+  return g;
+}
+function dimH(p, x1, x2, y, label, o = {}) {
+  const c = o.color || 'var(--muted)';
+  arrow(p, (x1 + x2) / 2, y, x1, y, c, 1.2, 7); arrow(p, (x1 + x2) / 2, y, x2, y, c, 1.2, 7);
+  if (label) T(p, (x1 + x2) / 2, y - 6, label, { anchor: 'middle', size: o.size || 13, fill: 'var(--ink)', halo: true, cls: o.cls });
+}
+function dimV(p, x, y1, y2, label, o = {}) {
+  const c = o.color || 'var(--muted)';
+  arrow(p, x, (y1 + y2) / 2, x, y1, c, 1.2, 7); arrow(p, x, (y1 + y2) / 2, x, y2, c, 1.2, 7);
+  if (label) T(p, x + (o.dx ?? 8), (y1 + y2) / 2 + 5, label, { anchor: o.anchor || 'start', size: o.size || 13, halo: true, cls: o.cls });
+}
+function spring(p, x1, y1, x2, y2, color, w = 2.2, amp = 8) {
+  const Ls = Math.hypot(x2 - x1, y2 - y1); if (Ls < 1) return;
+  const ux = (x2 - x1) / Ls, uy = (y2 - y1) / Ls, nx = -uy, ny = ux;
+  const lead = Math.min(10, Ls * 0.15);
+  const nC = Math.max(3, Math.min(8, Math.floor((Ls - 2 * lead) / 9)));
+  const pts = [[x1, y1], [x1 + ux * lead, y1 + uy * lead]];
+  const seg = (Ls - 2 * lead) / (nC * 2);
+  for (let i = 0; i < nC * 2; i++) { const d = lead + seg * (i + 0.5); const s = (i % 2 ? -1 : 1) * amp; pts.push([x1 + ux * d + nx * s, y1 + uy * d + ny * s]); }
+  pts.push([x2 - ux * lead, y2 - uy * lead], [x2, y2]);
+  return S('polyline', { points: pts.map(q => q.map(v => v.toFixed(1)).join(',')).join(' '), style: `fill:none;stroke:${color};stroke-width:${w};stroke-linejoin:round;stroke-linecap:round` }, p);
+}
+function support(p, x, y, w, h = 14, dir = 'top') {
+  if (dir === 'top') { S('rect', { x, y: y - h, width: w, height: h, fill: 'url(#hatch)' }, p); Ln(p, x, y, x + w, y, 'stroke:var(--ink);stroke-width:2'); }
+  else { S('rect', { x: x - h, y, width: h, height: w, fill: 'url(#hatch)' }, p); Ln(p, x, y, x, y + w, 'stroke:var(--ink);stroke-width:2'); }
+}
+
+const SUPM = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+const SUBM = '₀₁₂₃₄₅₆₇₈₉';
+const sub = n => String(n).replace(/\d/g, d => SUBM[d]);
+const sup = n => String(n).replace(/[-\d]/g, c => SUPM[c]);
+function grp(x, dec = 0) {
+  if (!isFinite(x)) return '—';
+  const s = Math.abs(x).toFixed(dec); const [i, f] = s.split('.');
+  const ig = i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return (x < 0 && Number(s) !== 0 ? '−' : '') + ig + (f ? '.' + f : '');
+}
+function sciParts(x, d) {
+  let e = Math.floor(Math.log10(Math.abs(x))); let m = x / Math.pow(10, e);
+  if (Math.abs(+m.toFixed(d)) >= 10) { m /= 10; e += 1; }
+  return [m, e];
+}
+function sci(x, d = 3) { if (!isFinite(x)) return '—'; if (x === 0) return '0'; const [m, e] = sciParts(x, d); return (m < 0 ? '−' : '') + Math.abs(m).toFixed(d) + ' × 10' + sup(e); }
+function sciH(x, d = 3) { if (!isFinite(x)) return '—'; if (x === 0) return '0'; const [m, e] = sciParts(x, d); return (m < 0 ? '−' : '') + Math.abs(m).toFixed(d) + ' × 10<sup>' + String(e).replace('-', '−') + '</sup>'; }
+/* 4 anlamlı haneli akıllı biçim */
+function fx(x, sig = 4) {
+  if (!isFinite(x)) return '—'; if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e6) return grp(x, 0);
+  if (a >= 1) { const dg = Math.floor(Math.log10(a)) + 1; return grp(x, Math.max(0, sig - dg)); }
+  if (a >= 1e-3) { const dg = Math.floor(Math.log10(a)) + 1; return (x < 0 ? '−' : '') + a.toFixed(sig - dg); }
+  return sci(x, sig - 1);
+}
+const trim = x => String(+(+x).toFixed(5));
+const Efmt = E => E >= 1e6 ? `${trim(E / 1e6)} × 10<sup>6</sup>` : grp(E, 0);
+const kH = (i, s = 'k') => `<i>${s}</i><sub>${i}</sub>`;
+const numIn = (id, def, min = -Infinity, max = Infinity) => { const v = parseFloat($(id).value); return isFinite(v) ? Math.min(max, Math.max(min, v)) : def; };
+
+/* ---------------- sayısal çekirdek ---------------- */
+function solve(K, F) {
+  const n = F.length, A = K.map((r, i) => r.concat([F[i]]));
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+    [A[c], A[p]] = [A[p], A[c]];
+    const piv = A[c][c]; if (Math.abs(piv) < 1e-300) return null;
+    for (let r = c + 1; r < n; r++) { const f = A[r][c] / piv; if (f) for (let j = c; j <= n; j++) A[r][j] -= f * A[c][j]; }
+  }
+  const x = new Array(n).fill(0);
+  for (let r = n - 1; r >= 0; r--) { let s = A[r][n]; for (let j = r + 1; j < n; j++) s -= A[r][j] * x[j]; x[r] = s / A[r][r]; }
+  return x;
+}
+function assemble(N, el) {
+  const K = Array.from({ length: N }, () => new Array(N).fill(0));
+  for (const e of el) { K[e.a][e.a] += e.k; K[e.b][e.b] += e.k; K[e.a][e.b] -= e.k; K[e.b][e.a] -= e.k; }
+  return K;
+}
+function applyBC(K, F, fixed) {
+  const Kb = K.map(r => r.slice()), Fb = F.slice();
+  for (const i of fixed) { Kb[i] = Kb[i].map((_, j) => (j === i ? 1 : 0)); Fb[i] = 0; }
+  return [Kb, Fb];
+}
+
+/* FEA kontur renk skalası */
+const CM = [[43, 89, 195], [26, 166, 183], [93, 187, 99], [242, 193, 78], [228, 87, 46]];
+function cmap(t) {
+  t = isFinite(t) ? Math.max(0, Math.min(1, t)) : 0.5;
+  const s = t * (CM.length - 1), i = Math.min(Math.floor(s), CM.length - 2), f = s - i;
+  const c = CM[i].map((v, j) => Math.round(v + (CM[i + 1][j] - v) * f));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+const normer = (a, b) => (s => (Math.abs(b - a) < 1e-9 * Math.max(1, Math.abs(b)) ? 0.5 : (s - a) / (b - a)));
+
+/* konik çubuk */
+const TP0 = { w1: 2, w2: 1, t: 0.125, L: 10, E: 10.4e6, P: 1000 };
+function taperFEM(n, p) {
+  const l = p.L / n, y = [], A = [];
+  for (let i = 0; i <= n; i++) { y.push(i * l); A.push(p.t * (p.w1 + (p.w2 - p.w1) * y[i] / p.L)); }
+  const el = []; for (let e = 0; e < n; e++) el.push({ a: e, b: e + 1, k: (A[e] + A[e + 1]) * p.E / (2 * l) });
+  const K = assemble(n + 1, el), F = new Array(n + 1).fill(0); F[n] = p.P;
+  const [Kb, Fb] = applyBC(K, F, [0]); const u = solve(Kb, Fb);
+  const sig = el.map((_, i) => p.E * (u[i + 1] - u[i]) / l);
+  return { n, l, y, A, el, K, u, sig };
+}
+function exactU(y, p) {
+  const dw = p.w2 - p.w1;
+  if (Math.abs(dw) < 1e-12) return p.P * y / (p.E * p.t * p.w1);
+  return p.P * p.L / (p.E * p.t * dw) * Math.log(1 + dw * y / (p.w1 * p.L));
+}
+const exactS = (y, p) => p.P / (p.t * (p.w1 + (p.w2 - p.w1) * y / p.L));
+
+/* ================= GİRİŞ ŞEKLİ ================= */
+function drawTaper(svg, n, p) {
+  clear(svg);
+  const r = taperFEM(n, p);
+  const s0 = exactS(0, p), s1 = exactS(p.L, p), sMin = Math.min(s0, s1), sMax = Math.max(s0, s1);
+  const nm = normer(sMin, sMax);
+  const defs = S('defs', null, svg), gid = svg.id + '-grad';
+  const gr = S('linearGradient', { id: gid, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+  for (let k = 0; k <= 12; k++) S('stop', { offset: k / 12, 'stop-color': cmap(nm(exactS(p.L * k / 12, p))) }, gr);
+  const cx = [110, 330, 550], yT = 56, yB = 296, H = yB - yT;
+  const sx = 130 / Math.max(p.w1, p.w2);
+  const Y = y => yT + H * y / p.L, Wd = y => (p.w1 + (p.w2 - p.w1) * y / p.L) * sx;
+  const lab = n <= 8, labA = n <= 6;
+  cx.forEach((c, i) => support(svg, c - (i === 2 ? 55 : 78), yT, i === 2 ? 110 : 156));
+  /* a) gerçek çubuk */
+  const c0 = cx[0];
+  S('polygon', { points: `${c0 - Wd(0) / 2},${yT} ${c0 + Wd(0) / 2},${yT} ${c0 + Wd(p.L) / 2},${yB} ${c0 - Wd(p.L) / 2},${yB}`, fill: `url(#${gid})`, style: 'stroke:var(--ink);stroke-width:1.5' }, svg);
+  for (let i = 0; i <= n; i++) {
+    const yy = Y(r.y[i]), hw = Wd(r.y[i]) / 2;
+    if (i > 0 && i < n) Ln(svg, c0 - hw, yy, c0 + hw, yy, 'stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3;stroke-opacity:.8');
+    S('circle', { cx: c0, cy: yy, r: 3.6, style: 'fill:var(--ink);stroke:var(--paper);stroke-width:1.5' }, svg);
+    if (lab) T(svg, c0 - hw - 8, yy + (i === 0 ? 14 : 4), String(i + 1), { anchor: 'end', size: 12, fill: 'var(--muted)' });
+  }
+  dimV(svg, c0 + Wd(0) / 2 + 18, yT, yB, 'L', { cls: 'tm' });
+  /* b) basamaklı */
+  const c1 = cx[1];
+  for (let e = 0; e < n; e++) {
+    const y0 = Y(r.y[e]), y1 = Y(r.y[e + 1]), w = (Wd(r.y[e]) + Wd(r.y[e + 1])) / 2;
+    S('rect', { x: c1 - w / 2, y: y0, width: w, height: y1 - y0, style: `fill:${cmap(nm(r.sig[e]))};stroke:var(--paper);stroke-width:1.2` }, svg);
+    if (labA) {
+      T2(svg, c1 - 8, (y0 + y1) / 2 + 5, 'A', String(e + 1), { size: 15, halo: true, cls: 'tm' });
+      T2(svg, c1 + w / 2 + 8, (y0 + y1) / 2 + 5, 'ℓ', String(e + 1), { size: 14, fill: 'var(--muted)', cls: 'tm' });
+    }
+  }
+  /* c) yaylar */
+  const c2 = cx[2];
+  for (let e = 0; e < n; e++) {
+    spring(svg, c2, Y(r.y[e]), c2, Y(r.y[e + 1]), cmap(nm(r.sig[e])), 2.6, Math.min(9, 3 + 60 / n));
+    if (labA) T2(svg, c2 + 16, (Y(r.y[e]) + Y(r.y[e + 1])) / 2 + 5, 'k', String(e + 1), { size: 14, cls: 'tm' });
+  }
+  for (let i = 0; i <= n; i++) {
+    S('circle', { cx: c2, cy: Y(r.y[i]), r: n > 8 ? 3.6 : 5, style: 'fill:var(--ink);stroke:var(--paper);stroke-width:1.8' }, svg);
+    if (lab) T2(svg, c2 - 16, Y(r.y[i]) + (i === 0 ? 14 : 5), 'u', String(i + 1), { anchor: 'end', size: 14, fill: 'var(--muted)', cls: 'tm' });
+  }
+  cx.forEach(c => { arrow(svg, c, yB, c, yB + 44, 'var(--ink)', 2.2, 11); T(svg, c + 10, yB + 38, 'P', { size: 16, cls: 'tm' }); });
+  ['Gerçek çubuk', 'Basamaklı yaklaşım', 'Yay modeli'].forEach((s, i) => T(svg, cx[i], 388, s, { anchor: 'middle', size: 15, weight: 650 }));
+  return { r, sMin, sMax };
+}
+function heroUpdate() {
+  const n = +$('#heroN').value; $('#heroNOut').textContent = n;
+  const { r, sMin, sMax } = drawTaper($('#heroSvg'), n, TP0);
+  const ue = exactU(TP0.L, TP0), uf = r.u[n];
+  $('#heroFem').textContent = uf.toFixed(6) + ' in';
+  $('#heroExact').textContent = ue.toFixed(6) + ' in';
+  $('#heroErr').textContent = '%' + (Math.abs(uf - ue) / ue * 100).toFixed(2);
+  $('#heroDim').textContent = `${n + 1} × ${n + 1}`;
+  $('#heroSmin').textContent = 'σ ' + grp(sMin) + ' psi';
+  $('#heroSmax').textContent = grp(sMax) + ' psi';
+}
+$('#heroN').addEventListener('input', heroUpdate);
+heroUpdate();
+
+/* ================= MODELLEME DÖNGÜSÜ ================= */
+(function loop() {
+  const svg = $('#loopSvg');
+  const N = {
+    A: { x: 40, y: 16, w: 230, h: 46, t: ['Fiziksel problem'] },
+    B: { x: 40, y: 112, w: 230, h: 46, t: ['Matematiksel model'] },
+    C: { x: 40, y: 208, w: 230, h: 46, t: ['Sayısal model (SEM)'] },
+    E: { x: 40, y: 404, w: 230, h: 46, t: ['Sonuç kabul, raporla'] },
+    I: { x: 390, y: 16, w: 220, h: 46, t: ['Fiziksel problemi değiştir'] },
+    G: { x: 390, y: 112, w: 220, h: 46, t: ['Matematiksel modeli geliştir'] },
+    F: { x: 390, y: 262, w: 220, h: 46, t: ['Analizi düzenle'] },
+    H: { x: 390, y: 372, w: 220, h: 56, t: ['Tasarımı geliştir,', 'yapısal optimizasyon'] },
+  };
+  const D = { cx: 155, cy: 330, hw: 105, hh: 42 };
+  const E = {
+    AB: [[155, 62], [155, 112]], BC: [[155, 158], [155, 208]], CD: [[155, 254], [155, 288]],
+    DE: [[155, 372], [155, 404]], DF: [[260, 330], [390, 287]], FG: [[500, 262], [500, 158]],
+    GB: [[390, 135], [270, 135]], DH: [[260, 330], [390, 400]],
+    HI: [[610, 400], [638, 400], [638, 39], [610, 39]], IA: [[390, 39], [270, 39]],
+  };
+  const P = {
+    no: { e: ['BC', 'CD', 'DF', 'FG', 'GB'], n: ['B', 'C', 'D', 'F', 'G'], txt: '<b>Sonuç mantıksız.</b> Örneğin gerilme beklenenden on kat büyük çıktı ya da parça yükün tersi yönde hareket etti. Sorun büyük olasılıkla modelde: yanlış birim, eksik sınır şartı, kaba ağ. <b>Analizi düzenle</b>; gerekirse <b>matematiksel modeli geliştir</b> (ör. kiriş teorisi yerine 3B katı model) ve tekrar çöz.' },
+    yes: { e: ['AB', 'BC', 'CD', 'DE'], n: ['A', 'B', 'C', 'D', 'E'], txt: '<b>Sonuç mantıklı.</b> El hesabı, test verisi veya mühendislik beklentisiyle uyumlu. Analiz tamamlanır ve sonuçlar raporlanır.' },
+    design: { e: ['CD', 'DH', 'HI', 'IA', 'AB'], n: ['C', 'D', 'H', 'I', 'A', 'B'], txt: '<b>Model doğru ama parça işini görmüyor:</b> gerilme akma sınırını aşıyor ya da parça gereğinden ağır. <b>Tasarımı geliştir</b> (kalınlığı artır, köşeyi yuvarlat) veya yapısal optimizasyon yap. Bu, <b>fiziksel problemi değiştirir</b> ve döngü baştan başlar.' },
+  };
+  function draw(k) {
+    clear(svg);
+    const on = P[k];
+    for (const id in E) {
+      const hl = on.e.includes(id);
+      polyArrow(svg, E[id], hl ? 'var(--accent)' : 'var(--line-strong)', hl ? 3 : 2, 11);
+    }
+    for (const id in N) {
+      const b = N[id], hl = on.n.includes(id);
+      S('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 8, style: `fill:${hl ? 'var(--accent-soft)' : 'var(--paper)'};stroke:${hl ? 'var(--accent)' : 'var(--ink)'};stroke-width:${hl ? 2.2 : 1.4}` }, svg);
+      b.t.forEach((s, i) => T(svg, b.x + b.w / 2, b.y + b.h / 2 + 5 + (i - (b.t.length - 1) / 2) * 18, s, { anchor: 'middle', size: 15, weight: 620 }));
+    }
+    const dh = on.n.includes('D');
+    S('polygon', { points: `${D.cx},${D.cy - D.hh} ${D.cx + D.hw},${D.cy} ${D.cx},${D.cy + D.hh} ${D.cx - D.hw},${D.cy}`, style: `fill:${dh ? 'var(--accent-soft)' : 'var(--paper)'};stroke:${dh ? 'var(--accent)' : 'var(--ink)'};stroke-width:${dh ? 2.2 : 1.4}` }, svg);
+    T(svg, D.cx, D.cy + 5, 'Sonuç mantıklı mı?', { anchor: 'middle', size: 15, weight: 650 });
+    T(svg, 166, 395, 'Evet', { size: 13, weight: 700, fill: 'var(--ok)' });
+    T(svg, 318, 300, 'Hayır', { size: 13, weight: 700, fill: 'var(--bad)', halo: true });
+    T(svg, 284, 384, 'Tasarım yetersiz', { size: 12.5, weight: 600, fill: 'var(--muted)', halo: true });
+    $('#loopText').innerHTML = on.txt;
+    $$('#loopSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k)));
+  }
+  $$('#loopSeg button').forEach(b => b.addEventListener('click', () => draw(b.dataset.k)));
+  draw('no');
+})();
+
+/* ================= BRAKET ================= */
+(function bracket() {
+  const steel = 'fill:color-mix(in srgb, var(--muted) 20%, var(--paper));';
+  const s = $('#bracketSvg');
+  support(s, 40, 8, 268, 26, 'left');
+  S('rect', { x: 40, y: 40, width: 80, height: 220, rx: 14, style: steel + 'stroke:var(--ink);stroke-width:1.5' }, s);
+  S('rect', { x: 118, y: 118, width: 280, height: 64, style: steel + 'stroke:none' }, s);
+  S('circle', { cx: 420, cy: 150, r: 44, style: steel + 'stroke:none' }, s);
+  S('path', { d: 'M120 118 L389.8 118 A44 44 0 1 1 389.8 182 L120 182', style: 'fill:none;stroke:var(--ink);stroke-width:1.5' }, s);
+  S('rect', { x: 117, y: 119, width: 4, height: 62, style: steel.replace(';', '') }, s);
+  [[80, 72], [80, 228]].forEach(([x, y]) => {
+    S('circle', { cx: x, cy: y, r: 10, style: 'fill:var(--paper);stroke:var(--ink);stroke-width:1.5' }, s);
+    Ln(s, x - 6, y - 6, x + 6, y + 6); Ln(s, x - 6, y + 6, x + 6, y - 6);
+  });
+  S('circle', { cx: 420, cy: 150, r: 10, style: 'fill:var(--paper);stroke:var(--ink);stroke-width:1.5' }, s);
+  Ln(s, 126, 92, 126, 208, 'stroke:var(--ink);stroke-width:1.2;stroke-dasharray:6 4');
+  T(s, 126, 86, 'A', { anchor: 'middle', size: 14, weight: 700 }); T(s, 126, 224, 'A', { anchor: 'middle', size: 14, weight: 700 });
+  arrow(s, 420, 150, 420, 290, 'var(--ink)', 2.2, 11); T(s, 430, 284, 'W', { size: 16, cls: 'tm' });
+  dimH(s, 126, 420, 250, 'L', { cls: 'tm', size: 15 });
+  dimV(s, 300, 118, 182, 'h', { cls: 'tm', size: 15 });
+  T(s, 132, 66, 'İki civata', { size: 13, fill: 'var(--muted)' });
+  T(s, 168, 108, 'uniform kalınlık t', { size: 13, fill: 'var(--muted)' });
+  T(s, 470, 112, 'Pim', { size: 13, fill: 'var(--muted)' });
+  T(s, 6, 294, 'Çok kalın çelik kolon', { size: 12, fill: 'var(--muted)' });
+
+  const b = $('#beamSvg');
+  function drawBeam(Lp) {
+    clear(b);
+    support(b, 50, 60, 180, 22, 'left');
+    S('rect', { x: 50, y: 126, width: 420, height: 48, style: steel + 'stroke:var(--ink);stroke-width:1.5' }, b);
+    const pts = []; for (let i = 0; i <= 30; i++) { const x = i / 30; pts.push([50 + 420 * x, 150 + 34 * (3 * x * x - x * x * x) / 2]); }
+    S('polyline', { points: pts.map(q => q.map(v => v.toFixed(1)).join(',')).join(' '), style: 'fill:none;stroke:var(--accent);stroke-width:2.2;stroke-dasharray:7 5' }, b);
+    Ln(b, 50, 150, 470, 150, 'stroke:var(--ink);stroke-width:1;stroke-dasharray:2 4;stroke-opacity:.6');
+    arrow(b, 470, 66, 470, 124, 'var(--ink)', 2.2, 11); T(b, 480, 84, 'W', { size: 16, cls: 'tm' });
+    dimV(b, 500, 150, 184, 'δ', { cls: 'tm', size: 16 });
+    Ln(b, 58, 104, 58, 196, 'stroke:var(--ink);stroke-width:1.2;stroke-dasharray:6 4');
+    T(b, 58, 98, 'A', { anchor: 'middle', size: 13, weight: 700 }); T(b, 58, 212, 'A', { anchor: 'middle', size: 13, weight: 700 });
+    dimV(b, 440, 126, 174, 'h', { cls: 'tm', size: 15, anchor: 'end', dx: -8 });
+    dimH(b, 50, 470, 262, `L + rₙ = ${trim(Lp)} cm`, { size: 14 });
+    T(b, 92, 116, 'ankastre mesnet (duvar tam rijit)', { size: 12.5, fill: 'var(--muted)' });
+    T(b, 300, 205, 'şekil değiştirmiş eksen (abartılı)', { anchor: 'middle', size: 12.5, fill: 'var(--accent)' });
+  }
+  const ids = ['#bW', '#bL', '#brN', '#bh', '#bt', '#bE', '#bnu'];
+  function upd() {
+    const W = numIn('#bW', 1000), L = numIn('#bL', 27.5, 0.01), rN = numIn('#brN', 0.5, 0), h = numIn('#bh', 6, 0.01),
+      t = numIn('#bt', 0.4, 0.001), E = numIn('#bE', 2e7, 1), nu = numIn('#bnu', 0.3, -0.99, 0.499);
+    const Lp = L + rN, I = t * h ** 3 / 12, A = h * t, G = E / (2 * (1 + nu));
+    const db = W * Lp ** 3 / (3 * E * I), ds = W * Lp / (5 / 6 * A * G), d = db + ds, M = W * L;
+    drawBeam(Lp);
+    const row = (lbl, m, no) => `<div class="eq"><span class="lbl">${lbl}</span><span class="m">${m}</span>${no ? `<span class="no">${no}</span>` : ''}</div>`;
+    $('#bOut').innerHTML =
+      row('1. soru · AA kesitindeki moment', `<i>M</i> = <i>W L</i> = ${fx(W)} × ${trim(L)} = <b>${fx(M)} N·cm</b>`) +
+      row('Atalet momenti', `<i>I</i> = <span class="frac"><span><i>t h</i><sup>3</sup></span><span>12</span></span> = <span class="frac"><span>${trim(t)} × ${trim(h)}<sup>3</sup></span><span>12</span></span> = ${fx(I)} cm<sup>4</sup>`) +
+      row('Kesit alanı · kayma modülü', `<i>A</i> = <i>h t</i> = ${fx(A)} cm²; &nbsp; <i>G</i> = <span class="frac"><span><i>E</i></span><span>2(1 + <i>ν</i>)</span></span> = ${sciH(G, 3)} N/cm²`) +
+      row('Eğilme sehimi', `<span class="frac"><span>1</span><span>3</span></span><span class="frac"><span><i>W</i>(<i>L</i>+<i>r</i><sub>N</sub>)<sup>3</sup></span><span><i>EI</i></span></span> = ${fx(db)} cm`) +
+      row('Kayma sehimi', `<span class="frac"><span><i>W</i>(<i>L</i>+<i>r</i><sub>N</sub>)</span><span><span class="frac"><span>5</span><span>6</span></span><i>AG</i></span></span> = ${fx(ds)} cm`) +
+      row('2. soru · pindeki toplam sehim', `<i>δ</i> = ${fx(db)} + ${fx(ds)} = <b>${fx(d, 3)} cm</b>`);
+    const pb = db / d * 100;
+    $('#bBar').innerHTML = `<span style="width:${pb}%;background:var(--accent)"></span><span style="flex:1;background:var(--e3)"></span>`;
+    $('#bBarLbl').innerHTML = `<span style="color:var(--accent)">eğilme %${pb.toFixed(1)}</span><span style="color:var(--e3)">kayma %${(100 - pb).toFixed(1)}</span>`;
+  }
+  ids.forEach(id => $(id).addEventListener('input', upd));
+  upd();
+})();
+
+/* ================= AĞ (MESH) ŞEKLİ ================= */
+(function mesh() {
+  const s = $('#meshSvg');
+  support(s, 40, 40, 152, 20, 'left');
+  const x0 = 40, y0 = 60, cw = 35, ch = 28, C = 16, R = 4;
+  S('rect', { x: x0, y: y0, width: C * cw, height: R * ch, style: 'fill:color-mix(in srgb, var(--muted) 12%, var(--paper));stroke:none' }, s);
+  const hc = 9, hr = 1;
+  S('rect', { x: x0 + hc * cw, y: y0 + hr * ch, width: cw, height: ch, style: 'fill:var(--accent-soft);stroke:none' }, s);
+  for (let i = 0; i <= C; i++) Ln(s, x0 + i * cw, y0, x0 + i * cw, y0 + R * ch, 'stroke:var(--muted);stroke-width:1');
+  for (let j = 0; j <= R; j++) Ln(s, x0, y0 + j * ch, x0 + C * cw, y0 + j * ch, 'stroke:var(--muted);stroke-width:1');
+  S('rect', { x: x0, y: y0, width: C * cw, height: R * ch, style: 'fill:none;stroke:var(--ink);stroke-width:1.6' }, s);
+  S('rect', { x: x0 + hc * cw, y: y0 + hr * ch, width: cw, height: ch, style: 'fill:none;stroke:var(--accent);stroke-width:2.6' }, s);
+  for (let i = 0; i <= C; i++) for (let j = 0; j <= R; j++) S('circle', { cx: x0 + i * cw, cy: y0 + j * ch, r: 2.2, style: 'fill:var(--ink)' }, s);
+  [[hc, hr], [hc + 1, hr], [hc, hr + 1], [hc + 1, hr + 1]].forEach(([i, j]) => S('circle', { cx: x0 + i * cw, cy: y0 + j * ch, r: 5, style: 'fill:var(--accent);stroke:var(--paper);stroke-width:1.5' }, s));
+  const ex = x0 + hc * cw + cw / 2, ey = y0 + hr * ch + ch / 2;
+  Ln(s, ex, ey, ex - 70, 26, 'stroke:var(--accent);stroke-width:1.3');
+  T(s, ex - 76, 26, 'Eleman', { anchor: 'end', size: 14, weight: 650, fill: 'var(--accent)' });
+  const nx = x0 + (hc + 1) * cw, ny = y0 + (hr + 1) * ch;
+  Ln(s, nx, ny, nx + 70, 206, 'stroke:var(--accent);stroke-width:1.3');
+  T(s, nx + 76, 210, 'Düğüm noktası', { size: 14, weight: 650, fill: 'var(--accent)' });
+  arrow(s, x0 + C * cw, y0 + R * ch / 2, x0 + C * cw, y0 + R * ch / 2 + 50, 'var(--ink)', 2, 10);
+  T(s, x0 + C * cw + 8, y0 + R * ch / 2 + 46, 'W', { size: 15, cls: 'tm' });
+})();
+
+/* ================= PROBLEM ŞEKLİ ================= */
+(function prob() {
+  const s = $('#probSvg');
+  support(s, 110, 46, 220, 16);
+  S('polygon', { points: '140,46 300,46 260,290 180,290', style: 'fill:color-mix(in srgb, var(--muted) 18%, var(--paper));stroke:var(--ink);stroke-width:1.6' }, s);
+  Ln(s, 140, 14, 140, 30, 'stroke:var(--muted);stroke-width:1'); Ln(s, 300, 14, 300, 30, 'stroke:var(--muted);stroke-width:1');
+  dimH(s, 140, 300, 20, '', {}); T2(s, 212, 13, 'w', '1', { size: 15, cls: 'tm', halo: true });
+  Ln(s, 180, 296, 180, 314, 'stroke:var(--muted);stroke-width:1'); Ln(s, 260, 296, 260, 314, 'stroke:var(--muted);stroke-width:1');
+  dimH(s, 180, 260, 308, ''); T2(s, 160, 332, 'w', '2', { size: 15, cls: 'tm', halo: true });
+  Ln(s, 306, 46, 362, 46, 'stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3'); Ln(s, 266, 290, 362, 290, 'stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3');
+  dimV(s, 356, 46, 290, 'L', { cls: 'tm', size: 16 });
+  arrow(s, 95, 50, 95, 200, 'var(--ink)', 1.6, 9); T(s, 84, 214, 'y', { size: 16, cls: 'tm' });
+  arrow(s, 220, 290, 220, 362, 'var(--ink)', 2.4, 12); T(s, 230, 356, 'P', { size: 17, cls: 'tm' });
+  T(s, 220, 176, 'E, t', { anchor: 'middle', size: 15, cls: 'tm', fill: 'var(--muted)' });
+})();
+
+/* ================= BAĞLANTI TABLOSU ================= */
+(function conn() {
+  const r = taperFEM(4, TP0);
+  $('#connTable').innerHTML = r.el.map((e, i) =>
+    `<tr><td><span class="dot" style="background:var(--e${i + 1});margin-right:8px"></span>${i + 1}</td><td>${e.a + 1}</td><td>${e.b + 1}</td><td class="mono">${trim(r.l)} in</td><td><span class="m"><i>A</i><sub>ort</sub> = (${trim(r.A[i])} + ${trim(r.A[i + 1])})/2 = ${trim((r.A[i] + r.A[i + 1]) / 2)} in²</span></td></tr>`).join('');
+})();
+
+/* ================= ÇUBUK = YAY ================= */
+(function springDemo() {
+  const s = $('#springSvg');
+  function upd() {
+    const A = +$('#spA').value, l = +$('#spL').value, F = +$('#spF').value * 1000, E = +$('#spM').value;
+    const k = A * E / l, dl = F / k, sg = F / A;
+    $('#spAo').textContent = A + ' mm²'; $('#spLo').textContent = l + ' mm'; $('#spFo').textContent = (F / 1000) + ' kN';
+    $('#spK').textContent = grp(k) + ' N/mm'; $('#spD').textContent = dl.toFixed(3) + ' mm'; $('#spS').textContent = grp(sg, 1) + ' MPa';
+    clear(s);
+    const wpx = 14 + (A - 20) / 380 * 56, lpx = 80 + (l - 100) / 900 * 150, ext = 70 * (1 - Math.exp(-dl / 0.6));
+    const top = 40, cxB = 110, cxS = 300;
+    support(s, cxB - 55, top, 110, 14); support(s, cxS - 45, top, 90, 14);
+    S('rect', { x: cxB - wpx / 2, y: top, width: wpx, height: lpx, style: 'fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3' }, s);
+    S('rect', { x: cxB - wpx / 2, y: top, width: wpx, height: lpx + ext, style: 'fill:color-mix(in srgb, var(--e1) 30%, var(--paper));stroke:var(--e1);stroke-width:1.6' }, s);
+    if (F > 0) { arrow(s, cxB, top + lpx + ext, cxB, top + lpx + ext + 38, 'var(--ink)', 2.2, 10); T(s, cxB + 10, top + lpx + ext + 34, 'F', { size: 15, cls: 'tm' }); }
+    if (ext > 4) { dimV(s, cxB - wpx / 2 - 14, top + lpx, top + lpx + ext, 'Δl', { anchor: 'end', dx: -6, size: 14 }); }
+    dimV(s, cxB + wpx / 2 + 14, top, top + lpx, 'l', { cls: 'tm', size: 15 });
+    T(s, cxB - wpx / 2 - 6, top + 22, 'A', { anchor: 'end', size: 15, cls: 'tm' });
+    spring(s, cxS, top, cxS, top + lpx + ext, 'var(--e1)', 2.6, 10);
+    S('circle', { cx: cxS, cy: top + lpx + ext, r: 5.5, style: 'fill:var(--ink);stroke:var(--paper);stroke-width:1.6' }, s);
+    if (F > 0) { arrow(s, cxS, top + lpx + ext, cxS, top + lpx + ext + 38, 'var(--ink)', 2.2, 10); T(s, cxS + 10, top + lpx + ext + 34, 'F', { size: 15, cls: 'tm' }); }
+    T2(s, cxS + 18, top + (lpx + ext) / 2 + 5, 'k', 'eşd', { size: 16, cls: 'tm' });
+    T(s, (cxB + cxS) / 2 + 6, top + (lpx + ext) / 2 + 10, '≡', { anchor: 'middle', size: 30, fill: 'var(--muted)' });
+    T(s, 210, 322, 'uzama, görünsün diye abartıldı', { anchor: 'middle', size: 12, fill: 'var(--muted)' });
+  }
+  ['#spA', '#spL', '#spF', '#spM'].forEach(id => $(id).addEventListener('input', upd));
+  upd();
+})();
+
+/* ================= ORTALAMA KESİT ŞEKLİ ================= */
+(function avg() {
+  const s = $('#avgSvg');
+  const fillT = 'fill:color-mix(in srgb, var(--e2) 26%, var(--paper));stroke:var(--ink);stroke-width:1.5';
+  S('polygon', { points: '40,40 190,40 165,180 65,180', style: fillT }, s);
+  T2(s, 100, 30, 'A', 'i', { size: 15, cls: 'tm' }); T(s, 128, 30, '(üst kesit)', { size: 12.5, fill: 'var(--muted)' });
+  T2(s, 88, 202, 'A', 'i+1', { size: 15, cls: 'tm' }); T(s, 128, 202, '(alt kesit)', { size: 12.5, fill: 'var(--muted)' });
+  dimV(s, 205, 40, 180, 'l', { cls: 'tm', size: 15 });
+  arrow(s, 236, 110, 280, 110, 'var(--muted)', 2, 10);
+  S('rect', { x: 300, y: 40, width: 125, height: 140, style: fillT }, s);
+  T2(s, 362, 108, 'A', 'ort', { anchor: 'middle', size: 16, cls: 'tm', halo: true });
+  T(s, 362, 130, '= (Aᵢ + Aᵢ₊₁) / 2', { anchor: 'middle', size: 13, halo: true });
+  arrow(s, 446, 110, 490, 110, 'var(--muted)', 2, 10);
+  support(s, 510, 40, 80, 12);
+  spring(s, 550, 40, 550, 180, 'var(--e2)', 2.6, 10);
+  S('circle', { cx: 550, cy: 180, r: 5.5, style: 'fill:var(--ink);stroke:var(--paper);stroke-width:1.6' }, s);
+  T2(s, 568, 115, 'k', 'eşd', { size: 16, cls: 'tm' });
+  T(s, 550, 206, 'f = kₑ(uᵢ₊₁ − uᵢ)', { anchor: 'middle', size: 13, fill: 'var(--muted)' });
+})();
+
+/* ================= DÜĞÜM DENGESİ ================= */
+const SYM5 = [
+  [kH(1), '−' + kH(1), '0', '0', '0'],
+  ['−' + kH(1), kH(1) + ' + ' + kH(2), '−' + kH(2), '0', '0'],
+  ['0', '−' + kH(2), kH(2) + ' + ' + kH(3), '−' + kH(3), '0'],
+  ['0', '0', '−' + kH(3), kH(3) + ' + ' + kH(4), '−' + kH(4)],
+  ['0', '0', '0', '−' + kH(4), kH(4)],
+];
+const U5 = [1, 2, 3, 4, 5].map(i => kH(i, 'u'));
+function bm(cells, cls = '', mark, tagRows = true) {
+  const cols = cells[0].length;
+  let h = `<div class="bm ${cls}" style="grid-template-columns:repeat(${cols},auto)">`;
+  cells.forEach((row, r) => row.forEach((c, j) => {
+    const z = c === '0' ? 'z' : ''; const m = mark ? mark(r, j) : '';
+    h += `<span ${tagRows ? `data-r="${r}"` : ''} class="${z} ${m}">${c}</span>`;
+  }));
+  return h + '</div>';
+}
+function sysHTML(K, u, rhs, o = {}) {
+  return `<div class="sys">${bm(K, '', o.markK)}${bm(u.map(x => [x]), 'vec', null, false)}<span class="op">=</span>${bm(rhs.map(x => [x]), 'vec', o.markR)}${o.tail || ''}</div>`;
+}
+(function nodes() {
+  const R1 = kH(1, 'R');
+  $('#sys110').innerHTML = sysHTML(SYM5, U5, ['−' + R1, '0', '0', '0', '<i>P</i>']);
+  const t = (i, j) => `${kH(i)}(${kH(j, 'u')} − ${kH(i, 'u')})`;
+  const EQ = [
+    `${R1} − ${kH(1)}(${kH(2, 'u')} − ${kH(1, 'u')}) = 0`,
+    `${kH(1)}(${kH(2, 'u')} − ${kH(1, 'u')}) − ${kH(2)}(${kH(3, 'u')} − ${kH(2, 'u')}) = 0`,
+    `${kH(2)}(${kH(3, 'u')} − ${kH(2, 'u')}) − ${kH(3)}(${kH(4, 'u')} − ${kH(3, 'u')}) = 0`,
+    `${kH(3)}(${kH(4, 'u')} − ${kH(3, 'u')}) − ${kH(4)}(${kH(5, 'u')} − ${kH(4, 'u')}) = 0`,
+    `${kH(4)}(${kH(5, 'u')} − ${kH(4, 'u')}) − <i>P</i> = 0`,
+  ];
+  $('#eqList').innerHTML = '<div class="cap" style="padding:0 10px">Denge denklemleri (1.8), yukarı yön pozitif</div>' +
+    EQ.map((e, i) => `<div data-i="${i}"><span class="tagn">Düğüm ${i + 1}</span><span class="m" style="white-space:normal">${e}</span></div>`).join('');
+  const INFO = [
+    'Mesnet düğümü. Duvar düğümü <b>R₁</b> tepki kuvvetiyle yukarı iter; 1. yay uzadığı için düğümü aşağı çeker. Bu denklem matrisin 1. satırıdır.',
+    'Ara düğüm. Üstteki 1. yay düğümü yukarı, alttaki 2. yay aşağı çeker. Dış kuvvet yok, bu yüzden sağ taraf 0.',
+    'Ara düğüm. 2. yay yukarı, 3. yay aşağı çeker. Satırda yalnızca u₂, u₃, u₄ geçer; çünkü düğüm 3 yalnızca bu komşulara bağlı.',
+    'Ara düğüm. 3. yay yukarı, 4. yay aşağı çeker.',
+    'Uç düğüm. Dış yük <b>P</b> aşağı çeker, 4. yay yukarı tutar. P bilindiği için sağ tarafa geçer: matrisin 5. satırının sağ tarafı P.',
+  ];
+  const UP = ['R₁', 'k₁(u₂ − u₁)', 'k₂(u₃ − u₂)', 'k₃(u₄ − u₃)', 'k₄(u₅ − u₄)'];
+  const DN = ['k₁(u₂ − u₁)', 'k₂(u₃ − u₂)', 'k₃(u₄ − u₃)', 'k₄(u₅ − u₄)', 'P'];
+  const UPC = ['var(--ink)', 'var(--e1)', 'var(--e2)', 'var(--e3)', 'var(--e4)'];
+  const DNC = ['var(--e1)', 'var(--e2)', 'var(--e3)', 'var(--e4)', 'var(--ink)'];
+  const cs = $('#chainSvg'), fs = $('#fbdSvg');
+  const Y = [44, 124, 204, 284, 364];
+  let sel = 2;
+  function draw() {
+    clear(cs);
+    support(cs, 50, 24, 100, 14);
+    Ln(cs, 100, 24, 100, Y[0], 'stroke:var(--ink);stroke-width:2');
+    for (let e = 0; e < 4; e++) { spring(cs, 100, Y[e], 100, Y[e + 1], `var(--e${e + 1})`, 2.6, 9); T2(cs, 122, (Y[e] + Y[e + 1]) / 2 + 5, 'k', String(e + 1), { size: 15, cls: 'tm', fill: `var(--e${e + 1})` }); }
+    arrow(cs, 100, Y[4], 100, 420, 'var(--ink)', 2.2, 10); T(cs, 110, 414, 'P', { size: 15, cls: 'tm' });
+    Y.forEach((y, i) => {
+      const g = S('g', { class: 'nd', tabindex: 0, role: 'button', 'aria-label': `Düğüm ${i + 1}`, 'aria-pressed': String(i === sel) }, cs);
+      S('circle', { cx: 100, cy: y, r: 14, style: `fill:${i === sel ? 'var(--accent)' : 'var(--paper)'};stroke:${i === sel ? 'var(--accent)' : 'var(--ink)'};stroke-width:2` }, g);
+      T(g, 100, y + 5, String(i + 1), { anchor: 'middle', size: 14, weight: 700, fill: i === sel ? 'var(--accent-ink)' : 'var(--ink)' });
+      T2(cs, 72, y + 5, 'u', String(i + 1), { anchor: 'end', size: 14, cls: 'tm', fill: 'var(--muted)' });
+      g.addEventListener('click', () => { sel = i; draw(); });
+      g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); sel = i; draw(); const nx = cs.querySelectorAll('.nd')[i]; if (nx) nx.focus(); } });
+    });
+    clear(fs);
+    T(fs, 12, 22, `Düğüm ${sel + 1} · serbest cisim`, { size: 14, weight: 700 });
+    S('circle', { cx: 120, cy: 128, r: 11, style: 'fill:var(--ink)' }, fs);
+    arrow(fs, 120, 116, 120, 40, UPC[sel], 2.6, 12);
+    arrow(fs, 120, 140, 120, 220, DNC[sel], 2.6, 12);
+    T(fs, 134, 70, UP[sel], { size: 15, cls: 'tm', fill: UPC[sel], weight: 500 });
+    T(fs, 134, 206, DN[sel], { size: 15, cls: 'tm', fill: DNC[sel], weight: 500 });
+    T(fs, 134, 132, 'ΣF = 0', { size: 13, fill: 'var(--muted)' });
+    $('#fbdText').innerHTML = INFO[sel];
+    $$('#eqList [data-i]').forEach(d => d.classList.toggle('hl', +d.dataset.i === sel));
+    $$('#sys110 [data-r]').forEach(c => c.classList.toggle('hl', +c.dataset.r === sel));
+  }
+  draw();
+})();
+
+/* ================= ELEMAN DENKLEMİ ================= */
+(function elem() {
+  const s = $('#elemSvg'), k = 500;
+  function upd() {
+    const ui = +$('#eUi').value, uj = +$('#eUj').value;
+    $('#eUio').textContent = ui.toFixed(1) + ' mm'; $('#eUjo').textContent = uj.toFixed(1) + ' mm';
+    const fi = k * (ui - uj), fj = k * (uj - ui);
+    clear(s);
+    const yi0 = 64, yj0 = 196, sc = 30, x = 200;
+    const yi = yi0 + ui * sc, yj = yj0 + uj * sc;
+    [yi0, yj0].forEach((y, i) => { Ln(s, x - 70, y, x + 20, y, 'stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3'); T(s, x - 74, y + 4, i ? 'i+1 ilk konum' : 'i ilk konum', { anchor: 'end', size: 11.5, fill: 'var(--muted)' }); });
+    spring(s, x, yi, x, yj, 'var(--e2)', 2.6, 10);
+    [[yi, 'i', fi], [yj, 'i+1', fj]].forEach(([y, nm, f]) => {
+      S('circle', { cx: x, cy: y, r: 7, style: 'fill:var(--ink);stroke:var(--paper);stroke-width:2' }, s);
+      if (Math.abs(f) > 0.5) {
+        const len = Math.min(70, 16 + Math.abs(f) / 1000 * 54), dir = f > 0 ? 1 : -1;
+        arrow(s, x + 44, y, x + 44, y + dir * len, 'var(--accent)', 2.6, 11);
+      }
+      T2(s, x + 60, y + 5, 'f', nm, { size: 15, cls: 'tm', fill: 'var(--accent)' });
+      T(s, x + 60 + (nm === 'i' ? 18 : 30), y + 5, ` = ${grp(f)} N`, { size: 14, fill: 'var(--accent)', style: 'font-family:var(--f-mono)' });
+    });
+    if (ui > 0.05) arrow(s, x - 26, yi0, x - 26, yi, 'var(--muted)', 1.3, 7);
+    if (uj > 0.05) arrow(s, x - 26, yj0, x - 26, yj, 'var(--muted)', 1.3, 7);
+    T2(s, x - 34, (yi0 + yi) / 2 + 12, 'u', 'i', { anchor: 'end', size: 13, cls: 'tm', fill: 'var(--muted)' });
+    T2(s, x - 34, (yj0 + yj) / 2 + 12, 'u', 'i+1', { anchor: 'end', size: 13, cls: 'tm', fill: 'var(--muted)' });
+    T(s, 12, 312, 'aşağı yön pozitif (y)', { size: 12, fill: 'var(--muted)' });
+    $('#elemMat').innerHTML = `<div class="sys">${bm([[`<b>${grp(fi)}</b>`], [`<b>${grp(fj)}</b>`]], 'vec')}<span class="op">=</span>${bm([['500', '−500'], ['−500', '500']])}${bm([[ui.toFixed(1)], [uj.toFixed(1)]], 'vec', null, false)}</div>`;
+    const d = uj - ui;
+    $('#elemText').innerHTML = Math.abs(d) < 1e-9
+      ? 'İki düğüm aynı miktarda yer değiştirdi: yay <b>uzamadı</b>, iki kuvvet de sıfır. Bu katı cisim ötelenmesidir; matrisin satır toplamlarının sıfır olmasının nedeni budur.'
+      : d > 0
+        ? `Uzama = u<sub>i+1</sub> − u<sub>i</sub> = <b>${d.toFixed(1)} mm</b>. Elemanı bu şekle getirmek için alt düğümü aşağı (f<sub>i+1</sub> &gt; 0), üst düğümü yukarı (f<sub>i</sub> &lt; 0) çekmek gerekir. Kuvvetler eşit ve zıt: eleman kendi başına dengede.`
+        : `Kısalma = <b>${(-d).toFixed(1)} mm</b>. Eleman basılıyor: alt düğüm yukarı, üst düğüm aşağı itilmeli. İşaretler kendiliğinden doğru çıkıyor.`;
+  }
+  ['#eUi', '#eUj'].forEach(id => $(id).addEventListener('input', upd));
+  upd();
+})();
+
+/* ================= MONTAJ ================= */
+function Assembler(root, cfg) {
+  const N = cfg.N; let E = cfg.elems, step = 0, mode = cfg.mode || 'sym';
+  root.innerHTML = `
+    <div class="asm-top">
+      <div class="btnrow">
+        <button type="button" class="btn" data-a="prev">← Geri</button>
+        <button type="button" class="btn primary" data-a="next">Sonraki elemanı ekle →</button>
+        <button type="button" class="btn" data-a="all">Hepsini ekle</button>
+        <button type="button" class="btn" data-a="reset">Sıfırla</button>
+      </div>
+      ${cfg.toggle ? `<div class="seg" role="group" aria-label="Gösterim"><button type="button" data-m="sym">Sembolik</button><button type="button" data-m="num">Sayısal</button></div>` : ''}
+    </div>
+    <p class="asm-status" aria-live="polite"></p>
+    <div class="asm-body">
+      <div class="asm-elem"></div>
+      <div style="display:grid;gap:8px;min-width:0"><div class="scroll asm-g"></div><p class="sumline"></p></div>
+    </div>`;
+  const st = $('.asm-status', root), elBox = $('.asm-elem', root), gBox = $('.asm-g', root), sum = $('.sumline', root);
+  const contrib = (r, c, upto) => { const o = []; for (let s = 0; s < upto; s++) { const e = E[s]; if ((r === e.a || r === e.b) && (c === e.a || c === e.b)) o.push({ s, sign: r === c ? 1 : -1 }); } return o; };
+  const tint = c => `color-mix(in srgb, ${c} 26%, var(--paper))`;
+  const val = (e) => mode === 'sym' ? e.sym : grp(e.k);
+  function render() {
+    $$('[data-m]', root).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === mode)));
+    $('[data-a="prev"]', root).disabled = step === 0; $('[data-a="reset"]', root).disabled = step === 0;
+    $('[data-a="next"]', root).disabled = step === E.length; $('[data-a="all"]', root).disabled = step === E.length;
+    let h = '<table class="gmat"><thead><tr><th></th>' + Array.from({ length: N }, (_, j) => `<th>u<sub>${j + 1}</sub></th>`).join('') + '</tr></thead><tbody>';
+    const overlap = [];
+    for (let r = 0; r < N; r++) {
+      h += `<tr><th>u<sub>${r + 1}</sub></th>`;
+      for (let c = 0; c < N; c++) {
+        const t = contrib(r, c, step);
+        const isNew = step > 0 && t.some(x => x.s === step - 1);
+        if (isNew && t.length > 1) overlap.push(`(${r + 1},${c + 1})`);
+        let txt, bg = '';
+        if (!t.length) txt = '0';
+        else if (mode === 'sym') txt = t.map((x, i) => (i === 0 ? (x.sign < 0 ? '−' : '') : (x.sign < 0 ? ' − ' : ' + ')) + E[x.s].sym).join('');
+        else txt = grp(t.reduce((a, x) => a + x.sign * E[x.s].k, 0));
+        if (t.length === 1) bg = `background:${tint(E[t[0].s].color)}`;
+        else if (t.length > 1) { const n = t.length; bg = 'background:linear-gradient(135deg,' + t.map((x, i) => `${tint(E[x.s].color)} ${(i / n * 100).toFixed(1)}% ${((i + 1) / n * 100).toFixed(1)}%`).join(',') + ')'; }
+        h += `<td class="${!t.length ? 'zero' : ''} ${mode === 'num' ? 'num' : ''} ${isNew ? 'new' : ''}" style="${bg}">${txt}</td>`;
+      }
+      h += '</tr>';
+    }
+    gBox.innerHTML = h + '</tbody></table>';
+    sum.innerHTML = step === 0 ? '[<i>K</i>]<sup>(G)</sup> = 0 &nbsp;(henüz eleman yok)' :
+      '<b>[<i>K</i>]<sup>(G)</sup></b> = ' + E.slice(0, step).map((e, i) => `<span style="color:${e.color}">[<i>K</i>]<sup>(${i + 1}G)</sup></span>`).join(' + ');
+    /* sol kutu */
+    const list = E.map((e, i) => `<li style="display:flex;gap:8px;align-items:center;${i < step ? '' : 'opacity:.55'}"><span class="dot" style="background:${e.color}"></span>Eleman ${i + 1} · düğüm ${e.a + 1}–${e.b + 1}${i < step ? ' · eklendi' : ''}</li>`).join('');
+    if (step === 0) elBox.innerHTML = `<p class="small muted">Bağlantı tablosu:</p><ul style="list-style:none;margin:0;padding:0;display:grid;gap:6px;font-family:var(--f-display);font-size:14px">${list}</ul>`;
+    else {
+      const e = E[step - 1], v = val(e), nv = mode === 'sym' ? '−' + e.sym : grp(-e.k);
+      elBox.innerHTML = `<div class="chip"><span class="dot" style="background:${e.color}"></span><span>[<i>K</i>]<sup>(${step})</sup> · eleman ${step}</span></div>
+        <table class="gmat"><thead><tr><th></th><th>u<sub>${e.a + 1}</sub></th><th>u<sub>${e.b + 1}</sub></th></tr></thead>
+        <tbody><tr><th>u<sub>${e.a + 1}</sub></th><td class="${mode === 'num' ? 'num' : ''}" style="background:${tint(e.color)}">${v}</td><td class="${mode === 'num' ? 'num' : ''}" style="background:${tint(e.color)}">${nv}</td></tr>
+        <tr><th>u<sub>${e.b + 1}</sub></th><td class="${mode === 'num' ? 'num' : ''}" style="background:${tint(e.color)}">${nv}</td><td class="${mode === 'num' ? 'num' : ''}" style="background:${tint(e.color)}">${v}</td></tr></tbody></table>
+        <p class="cap">Satır ve sütun etiketleri global düğüm numaralarıdır: bu dört değer global matriste u<sub>${e.a + 1}</sub> ve u<sub>${e.b + 1}</sub> satır/sütunlarına yazılır.</p>
+        <ul style="list-style:none;margin:0;padding:0;display:grid;gap:5px;font-family:var(--f-display);font-size:13.5px">${list}</ul>`;
+    }
+    /* durum */
+    if (step === 0) st.innerHTML = `Boş ${N}×${N} matris: her düğüm için bir satır ve bir sütun. <b>Sonraki elemanı ekle</b> ile başla.`;
+    else {
+      const e = E[step - 1], a = e.a + 1, b = e.b + 1;
+      let m = `<b>Eleman ${step}</b> düğüm ${a} ile düğüm ${b} arasında: ${e.sym} değeri (${a},${a}) ve (${b},${b}) hücrelerine <b>+</b>, (${a},${b}) ve (${b},${a}) hücrelerine <b>−</b> işaretiyle eklendi.`;
+      if (e.note) m += ' ' + e.note;
+      else if (overlap.length) m += ` ${overlap.join(', ')} hücresinde önceki elemanın katkısı vardı; değerler üst üste <b>toplandı</b>.`;
+      if (step === E.length) m += ' Bütün elemanlar eklendi: <b>global rijitlik matrisi hazır.</b>';
+      st.innerHTML = m;
+    }
+  }
+  root.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b || !root.contains(b)) return;
+    if (b.dataset.a === 'next' && step < E.length) step++;
+    else if (b.dataset.a === 'prev' && step > 0) step--;
+    else if (b.dataset.a === 'all') step = E.length;
+    else if (b.dataset.a === 'reset') step = 0;
+    else if (b.dataset.m) mode = b.dataset.m;
+    render();
+  });
+  render();
+  return { setElems(el) { E = el; render(); } };
+}
+Assembler($('#asm1'), {
+  N: 5, mode: 'sym',
+  elems: [1, 2, 3, 4].map(i => ({ a: i - 1, b: i, sym: kH(i), color: `var(--e${i})`, k: i })),
+});
+
+/* ================= SINIR ŞARTI ================= */
+(function bc() {
+  const R1 = kH(1, 'R');
+  const V = {
+    raw: { html: () => sysHTML(SYM5, U5, ['−' + R1, '0', '0', '0', '<i>P</i>']), txt: 'Ham sistem: 5 denklem ama 6 bilinmeyen (u₁…u₅ ve R₁). Üstelik [K] tekil (determinantı sıfır). Bu hâliyle çözülemez.' },
+    row: {
+      html: () => sysHTML(SYM5.map((r, i) => i === 0 ? ['1', '0', '0', '0', '0'] : r), U5, ['0', '0', '0', '0', '<i>P</i>'], { markK: r => r === 0 ? 'chg' : '', markR: r => r === 0 ? 'chg' : '' }) + '<div class="eq" style="border:0;padding:0"><span class="lbl"></span><span class="no">(1.17)</span></div>',
+      txt: '1. satır [1 0 0 0 0], sağ taraf 0 yapıldı (sarı hücreler). Bu satır artık 1·u₁ = 0, yani doğrudan sınır şartını söylüyor. Diğer satırlar aynı kaldı; 2. satırdaki −k₁u₁ terimi u₁ = 0 olduğu için zaten sıfır. Slayttaki (1.17) yöntemi budur.'
+    },
+    del: {
+      html: () => sysHTML(SYM5.slice(1).map(r => r.slice(1)), U5.slice(1), ['0', '0', '0', '<i>P</i>']),
+      txt: 'Alternatif: u₁ bilindiği için 1. satır ve 1. sütun tamamen silinir, 4×4 bir sistem kalır. Elle çözerken daha pratiktir ve sonuç aynıdır. Matris artık tekil değildir.'
+    },
+  };
+  function set(k) { $('#bcSys').innerHTML = V[k].html(); $('#bcText').textContent = V[k].txt; $$('#bcSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k))); }
+  $$('#bcSeg button').forEach(b => b.addEventListener('click', () => set(b.dataset.k)));
+  set('row');
+})();
+
+/* ================= DELİKLİ PLAKA ================= */
+(function plate() {
+  const DEF = { P: 800, t: 0.0625, E: 29e6, d: 1 };
+  const asm = Assembler($('#asm2'), { N: 4, mode: 'num', toggle: true, elems: [] });
+  function model(p) {
+    const W = 5, d = Math.min(Math.max(p.d, 0), 4.5), side = (W - d) / 2;
+    const A = [W * p.t, side * p.t, side * p.t, W * p.t], l = [1, 4, 4, 2];
+    const k = A.map((a, i) => a * p.E / l[i]);
+    const con = [[0, 1], [1, 2], [1, 2], [2, 3]];
+    const el = con.map(([a, b], i) => ({ a, b, k: k[i] }));
+    const K = assemble(4, el), F = [0, 0, 0, p.P];
+    const [Kb, Fb] = applyBC(K, F, [0]); const u = solve(Kb, Fb);
+    const sg = el.map((e, i) => p.E * (u[e.b] - u[e.a]) / l[i]);
+    const R1 = -K[0].reduce((s, v, j) => s + v * u[j], 0);
+    return { W, d, side, A, l, k, el, K, Kb, Fb, u, sg, R1, P: p.P, t: p.t, E: p.E };
+  }
+  function drawPlate(m) {
+    const s = $('#plateSvg'); clear(s);
+    const sc = 56, x0 = 54, y0 = 30, H = 5 * sc, ym = y0 + H / 2, hd = m.d * sc / 2;
+    const xs = [x0, x0 + sc, x0 + 5 * sc, x0 + 7 * sc];
+    const smin = Math.min(...m.sg), smax = Math.max(...m.sg), nm = normer(smin, smax);
+    support(s, x0, y0 - 10, H + 20, 20, 'left');
+    const reg = [[xs[0], y0, sc, H], [xs[1], y0, 4 * sc, H / 2 - hd], [xs[1], ym + hd, 4 * sc, H / 2 - hd], [xs[2], y0, 2 * sc, H]];
+    reg.forEach(([x, y, w, h], i) => { if (h > 0.5) S('rect', { x, y, width: w, height: h, style: `fill:${cmap(nm(m.sg[i]))};stroke:none` }, s); });
+    if (hd > 0) S('rect', { x: xs[1], y: ym - hd, width: 4 * sc, height: 2 * hd, style: 'fill:var(--paper);stroke:var(--ink);stroke-width:1.5' }, s);
+    [xs[1], xs[2]].forEach(x => Ln(s, x, y0, x, y0 + H, 'stroke:var(--ink);stroke-width:1;stroke-dasharray:4 3;stroke-opacity:.5'));
+    S('rect', { x: x0, y: y0, width: 7 * sc, height: H, style: 'fill:none;stroke:var(--ink);stroke-width:1.6' }, s);
+    const lab = [[xs[0] + sc / 2, ym], [xs[1] + 2 * sc, y0 + (H / 2 - hd) / 2], [xs[1] + 2 * sc, ym + hd + (H / 2 - hd) / 2], [xs[2] + sc, ym]];
+    lab.forEach(([x, y], i) => { if (i === 0 || i === 3 || H / 2 - hd > 18) T(s, x, y + 6, `(${i + 1})`, { anchor: 'middle', size: 16, weight: 700, halo: true }); });
+    if (2 * hd >= 18) T(s, xs[1] + 2 * sc, ym + 5, `boşluk ${trim(m.d)} in`, { anchor: 'middle', size: 12.5, fill: 'var(--muted)' });
+    xs.forEach((x, i) => { S('circle', { cx: x, cy: y0, r: 9, style: 'fill:var(--paper);stroke:var(--ink);stroke-width:1.6' }, s); T(s, x, y0 + 4.5, String(i + 1), { anchor: 'middle', size: 12, weight: 700 }); });
+    dimH(s, xs[0], xs[1], y0 + H + 26, '1 in'); dimH(s, xs[1], xs[2], y0 + H + 26, '4 in'); dimH(s, xs[2], xs[3], y0 + H + 26, '2 in');
+    Ln(s, xs[3] + 4, y0, 612, y0, 'stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3'); Ln(s, xs[3] + 4, y0 + H, 612, y0 + H, 'stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3');
+    dimV(s, 604, y0, y0 + H, '5 in', { size: 13 });
+    arrow(s, xs[3] + 9, ym, 586, ym, 'var(--ink)', 2.4, 12);
+    T(s, (xs[3] + 586) / 2, ym - 12, `P = ${grp(m.P)} lb`, { anchor: 'middle', size: 14, weight: 650 });
+    T(s, x0, y0 + H + 62, `kalınlık t = ${trim(m.t)} in · kollar ${trim(m.side)} in genişliğinde`, { size: 12.5, fill: 'var(--muted)' });
+    $('#pSmin').textContent = 'σ ' + grp(smin) + ' psi'; $('#pSmax').textContent = grp(smax) + ' psi';
+  }
+  function drawNet() {
+    const s = $('#netSvg'); clear(s);
+    const y = 90;
+    support(s, 48, 30, 120, 18, 'left');
+    spring(s, 48, y, 170, y, 'var(--e1)', 2.6, 9);
+    Ln(s, 170, y, 200, y, 'stroke:var(--ink);stroke-width:2'); Ln(s, 200, 45, 200, 135, 'stroke:var(--ink);stroke-width:2');
+    spring(s, 200, 45, 440, 45, 'var(--e2)', 2.6, 9); spring(s, 200, 135, 440, 135, 'var(--e3)', 2.6, 9);
+    Ln(s, 440, 45, 440, 135, 'stroke:var(--ink);stroke-width:2'); Ln(s, 440, y, 470, y, 'stroke:var(--ink);stroke-width:2');
+    spring(s, 470, y, 600, y, 'var(--e4)', 2.6, 9);
+    arrow(s, 600, y, 690, y, 'var(--ink)', 2.4, 12); T(s, 646, y - 10, 'P', { anchor: 'middle', size: 16, cls: 'tm' });
+    [[48, 1], [170, 2], [470, 3], [600, 4]].forEach(([x, n]) => { S('circle', { cx: x, cy: y, r: 6, style: 'fill:var(--ink);stroke:var(--paper);stroke-width:1.6' }, s); T(s, x + (n === 1 ? 12 : 0), y + 26, String(n), { anchor: 'middle', size: 14, weight: 700 }); });
+    T2(s, 104, y - 16, 'k', '1', { size: 15, cls: 'tm', fill: 'var(--e1)' });
+    T2(s, 314, 28, 'k', '2', { size: 15, cls: 'tm', fill: 'var(--e2)' });
+    T2(s, 314, 166, 'k', '3', { size: 15, cls: 'tm', fill: 'var(--e3)' });
+    T2(s, 530, y - 16, 'k', '4', { size: 15, cls: 'tm', fill: 'var(--e4)' });
+  }
+  drawNet();
+  function upd() {
+    const p = { P: numIn('#pP', 800, 1), t: +$('#pT').value, E: numIn('#pE', 29e6, 1), d: numIn('#pD', 1, 0, 4.5) };
+    const m = model(p);
+    const isDef = p.P === DEF.P && p.t === DEF.t && p.E === DEF.E && p.d === DEF.d;
+    drawPlate(m);
+    const Es = Efmt(m.E), ts = trim(m.t);
+    const kl = (i, extra) => `<div class="eq"><span class="m">${extra || ''}${kH(i)} = <span class="frac"><span>${kH(i, 'A')}<i>E</i></span><span>${kH(i, 'ℓ')}</span></span> = <span class="frac"><span>(${trim(i === 1 || i === 4 ? 5 : m.side)})(${ts})(${Es})</span><span>${m.l[i - 1]}</span></span> = <b>${grp(m.k[i - 1])} lb/in</b></span></div>`;
+    $('#pK').innerHTML = kl(1) + `<div class="eq"><span class="m">${kH(2)} = ${kH(3)} = <span class="frac"><span>${kH(2, 'A')}<i>E</i></span><span>${kH(2, 'ℓ')}</span></span> = <span class="frac"><span>(${trim(m.side)})(${ts})(${Es})</span><span>4</span></span> = <b>${grp(m.k[1])} lb/in</b></span></div>` + kl(4) +
+      `<p class="cap">Alanlar: <i>A</i> = genişlik × kalınlık. (1) ve (4) tam genişlik 5 in; (2) ve (3) boşluğun iki yanındaki kollar, her biri (5 − ${trim(m.d)})/2 = ${trim(m.side)} in.</p>`;
+    asm.setElems(m.el.map((e, i) => ({ ...e, sym: kH(i + 1), color: `var(--e${i + 1})`, note: i === 2 ? 'Eleman 3, eleman 2 ile <b>aynı düğümleri</b> bağladığı için dört hücrenin hepsine üst üste eklendi: paralel yaylarda rijitlikler toplanır (k₂ + k₃).' : '' })));
+    const Kc = m.Kb.map((r, i) => r.map(v => (v === 0 ? '0' : (i === 0 ? trim(v) : grp(v)))));
+    const uS = m.u.map((v, i) => (i === 0 ? '0' : sciH(v, 4)));
+    $('#pSys').innerHTML = sysHTML(Kc, [1, 2, 3, 4].map(i => kH(i, 'u')), m.Fb.map(v => grp(v)), { markK: r => r === 0 ? 'chg' : '', markR: r => r === 0 ? 'chg' : '' }) +
+      `<div class="sys"><span class="op">⇒</span>${bm([1, 2, 3, 4].map(i => [kH(i, 'u')]), 'vec', null, false)}<span class="op">=</span>${bm(uS.map(x => [x]), 'vec', null, false)}<span>in</span></div>` +
+      `<p class="cap">Mesnet tepkisi orijinal matrisin 1. satırından: <span class="m">${kH(1, 'R')} = ${kH(1)}${kH(2, 'u')} = <b>${grp(m.R1)} lb</b></span>, yani duvar plakayı <i>P</i>'ye eşit ve zıt yönde tutar.` +
+      (isDef ? ' Slayttaki değerler 8.827 × 10⁻⁵, 5.296 × 10⁻⁴ ve 7.062 × 10⁻⁴ in; fark yalnızca son hanenin kesilmesinden.' : '') + '</p>';
+    const sl = (lbl, a, b, l, val) => `<div class="eq"><span class="m">${lbl} = <i>E</i><span style="font-size:1.2em">(</span><span class="frac"><span>${kH(b, 'u')} − ${kH(a, 'u')}</span><span>ℓ</span></span><span style="font-size:1.2em">)</span> = <span class="frac"><span>(${Es})(${a === 1 ? sciH(m.u[b - 1], 4) + ' − 0' : sciH(m.u[b - 1], 4) + ' − ' + sciH(m.u[a - 1], 4)})</span><span>${l}</span></span> = <b>${grp(val)} lb/in²</b></span></div>`;
+    $('#pS').innerHTML = sl('<i>σ</i><sup>(1)</sup>', 1, 2, 1, m.sg[0]) + sl('<i>σ</i><sup>(2)</sup> = <i>σ</i><sup>(3)</sup>', 2, 3, 4, m.sg[1]) + sl('<i>σ</i><sup>(4)</sup>', 3, 4, 2, m.sg[3]);
+    const u2 = m.P / m.k[0], u3 = u2 + m.P / (m.k[1] + m.k[2]), u4 = u3 + m.P / m.k[3];
+    const inc = (m.sg[1] / m.sg[0] - 1) * 100;
+    $('#pCheck').innerHTML =
+      `<p><b>Seri yaylar aynı kuvveti taşır.</b> Her yay grubu tüm <i>P</i> yükünü iletir: <span class="m">${kH(2, 'u')} = <i>P</i>/${kH(1)} = ${sciH(u2, 4)}</span>, <span class="m">${kH(3, 'u')} = ${kH(2, 'u')} + <i>P</i>/(${kH(2)} + ${kH(3)}) = ${sciH(u3, 4)}</span>, <span class="m">${kH(4, 'u')} = ${kH(3, 'u')} + <i>P</i>/${kH(4)} = ${sciH(u4, 4)}</span> in. Matris çözümüyle birebir aynı.</p>` +
+      `<p><b>Gerilme = kuvvet / alan.</b> <span class="m"><i>σ</i><sup>(1)</sup> = <i>P</i>/${kH(1, 'A')} = ${grp(m.P)} / (5 × ${ts}) = ${grp(m.P / m.A[0])}</span> lb/in². Boşluk bölgesinde yük iki kola bölünür: <span class="m"><i>σ</i><sup>(2)</sup> = (<i>P</i>/2)/${kH(2, 'A')} = ${grp(m.P / 2)} / (${trim(m.side)} × ${ts}) = ${grp(m.P / 2 / m.A[1])}</span> lb/in². ${inc > 0.05 ? `Boşluk kesiti daralttığı için gerilme <b>%${inc.toFixed(0)}</b> artar.` : 'Boşluk olmadığı için gerilme her yerde aynıdır.'}</p>` +
+      `<p>Bu kontroller, Giriş bölümündeki modelleme döngüsünün <b>“Sonuç mantıklı mı?”</b> kutusudur.</p>`;
+  }
+  ['#pP', '#pT', '#pE', '#pD'].forEach(id => $(id).addEventListener('input', upd));
+  $('#pReset').addEventListener('click', () => { $('#pP').value = DEF.P; $('#pT').value = String(DEF.t); $('#pE').value = DEF.E; $('#pD').value = DEF.d; upd(); });
+  upd();
+})();
+
+/* ================= YAKINSAMA DENEYİ ================= */
+(function lab() {
+  function niceTicks(max, count = 5) {
+    const step0 = max / count, mag = Math.pow(10, Math.floor(Math.log10(step0))), err = step0 / mag;
+    const step = (err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1) * mag;
+    const t = []; for (let v = 0; v <= max * (1 + 1e-9); v += step) t.push(+v.toPrecision(12));
+    return { t, step };
+  }
+  const tickLbl = (v, step) => { const dec = Math.max(0, -Math.floor(Math.log10(step) + 1e-9)); return v >= 1e4 ? grp(v) : v.toFixed(dec); };
+  function plot(svg, xmax, ymax, xlab, ylab, draw) {
+    clear(svg);
+    const W = 440, H = 280, ml = 66, mr = 14, mt = 14, mb = 42;
+    const X = x => ml + (W - ml - mr) * x / xmax, Y = y => H - mb - (H - mt - mb) * y / ymax;
+    const yt = niceTicks(ymax), xt = niceTicks(xmax);
+    yt.t.forEach(v => { if (v > ymax) return; Ln(svg, ml, Y(v), W - mr, Y(v), 'stroke:var(--line);stroke-width:1'); T(svg, ml - 8, Y(v) + 4, tickLbl(v, yt.step), { anchor: 'end', size: 11, fill: 'var(--muted)', style: 'font-family:var(--f-mono)' }); });
+    xt.t.forEach(v => { if (v > xmax) return; Ln(svg, X(v), H - mb, X(v), H - mb + 5, 'stroke:var(--muted);stroke-width:1'); T(svg, X(v), H - mb + 18, tickLbl(v, xt.step), { anchor: 'middle', size: 11, fill: 'var(--muted)', style: 'font-family:var(--f-mono)' }); });
+    Ln(svg, ml, H - mb, W - mr, H - mb, 'stroke:var(--ink);stroke-width:1.2'); Ln(svg, ml, mt, ml, H - mb, 'stroke:var(--ink);stroke-width:1.2');
+    T(svg, (ml + W - mr) / 2, H - 6, xlab, { anchor: 'middle', size: 12, fill: 'var(--muted)' });
+    const yl = T(svg, 14, (mt + H - mb) / 2, ylab, { anchor: 'middle', size: 12, fill: 'var(--muted)' }); yl.setAttribute('transform', `rotate(-90 14 ${(mt + H - mb) / 2})`);
+    draw(X, Y);
+  }
+  const fu = x => Math.abs(x) >= 1e-3 || x === 0 ? x.toFixed(6) : sci(x, 4);
+  function upd() {
+    const n = +$('#labN').value; $('#labNo').textContent = n;
+    const p = { w1: numIn('#lw1', 2, 0.01), w2: numIn('#lw2', 1, 0.01), t: numIn('#lt', 0.125, 1e-4), L: numIn('#lL', 10, 0.01), E: numIn('#lE', 10.4e6, 1), P: numIn('#lP', 1000, 1e-6) };
+    const r = taperFEM(n, p);
+    const ue = exactU(p.L, p), uf = r.u[n];
+    $('#labFem').textContent = fu(uf) + ' in'; $('#labEx').textContent = fu(ue) + ' in';
+    const err = Math.abs(uf - ue) / ue * 100;
+    $('#labErr').textContent = '%' + (err < 0.01 ? err.toFixed(4) : err.toFixed(2));
+    const sfm = Math.max(...r.sig), sem = Math.max(exactS(0, p), exactS(p.L, p));
+    $('#labSig').textContent = `${grp(sfm)} / ${grp(sem)} psi`;
+    const umax = Math.max(ue, uf) * 1.1;
+    plot($('#plotU'), p.L, umax, 'y (in) · üst uçtan uzaklık', 'u (in)', (X, Y) => {
+      const pts = []; for (let i = 0; i <= 120; i++) { const y = p.L * i / 120; pts.push(`${X(y).toFixed(1)},${Y(exactU(y, p)).toFixed(1)}`); }
+      S('polyline', { points: pts.join(' '), style: 'fill:none;stroke:var(--muted);stroke-width:2.2' }, $('#plotU'));
+      S('polyline', { points: r.y.map((y, i) => `${X(y).toFixed(1)},${Y(r.u[i]).toFixed(1)}`).join(' '), style: 'fill:none;stroke:var(--accent);stroke-width:1.6' }, $('#plotU'));
+      r.y.forEach((y, i) => S('circle', { cx: X(y), cy: Y(r.u[i]), r: n > 12 ? 2.8 : 4.2, style: 'fill:var(--accent);stroke:var(--paper);stroke-width:1.4' }, $('#plotU')));
+    });
+    const smax = Math.max(sfm, sem) * 1.12;
+    plot($('#plotS'), p.L, smax, 'y (in) · üst uçtan uzaklık', 'σ (psi)', (X, Y) => {
+      const svg = $('#plotS');
+      const pts = []; for (let i = 0; i <= 120; i++) { const y = p.L * i / 120; pts.push(`${X(y).toFixed(1)},${Y(exactS(y, p)).toFixed(1)}`); }
+      S('polyline', { points: pts.join(' '), style: 'fill:none;stroke:var(--muted);stroke-width:2.2' }, svg);
+      const st = []; r.sig.forEach((s, e) => { st.push(`${X(r.y[e]).toFixed(1)},${Y(s).toFixed(1)}`, `${X(r.y[e + 1]).toFixed(1)},${Y(s).toFixed(1)}`); });
+      S('polyline', { points: st.join(' '), style: 'fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:miter' }, svg);
+    });
+    $('#labTable').innerHTML = r.y.map((y, i) => {
+      const ex = exactU(y, p), e = i === 0 ? '—' : '%' + (Math.abs(r.u[i] - ex) / Math.abs(ex) * 100).toFixed(3);
+      return `<tr><td>${i + 1}</td><td class="n">${trim(y)}</td><td class="n">${fu(r.u[i])}</td><td class="n">${fu(ex)}</td><td class="n">${e}</td></tr>`;
+    }).join('');
+  }
+  ['#labN', '#lw1', '#lw2', '#lt', '#lL', '#lE', '#lP'].forEach(id => $(id).addEventListener('input', upd));
+  upd();
+})();
+
+/* ================= TEST ================= */
+(function quiz() {
+  const Q = [
+    { q: 'FEM ile FEA arasındaki fark en iyi hangisiyle anlatılır?', o: ['FEM yöntemin matematiğidir; FEA bu yöntemi bir mühendislik problemine uygulayıp simülasyon yapmaktır.', 'FEM 2B, FEA 3B problemler içindir.', 'FEM yalnızca akışkanlar, FEA yalnızca katılar içindir.', 'İkisi tamamen farklı yöntemlerdir.'], a: 0, x: 'Temel tanıma göre FEM problemi matematiksel olarak tanımlayıp çözme yöntemidir; FEA ise fiziksel model kurulduktan sonra simülasyon yapmak için kullanılan nümerik hesaplama tekniğidir. Günlük dilde çoğu zaman birbirinin yerine kullanılırlar.' },
+    { q: 'Bir çubuğun boyu iki katına çıkarılırsa eşdeğer rijitliği k = AE/l ne olur?', o: ['İki katına çıkar', 'Yarıya iner', 'Değişmez', 'Dört katına çıkar'], a: 1, x: 'l paydadadır. Uzun çubuk aynı kuvvetle daha çok uzar, yani daha yumuşak bir yaydır.' },
+    { q: '4 elemanlı, 5 düğümlü çubuk için global rijitlik matrisi kaç × kaçtır?', o: ['4 × 4', '5 × 5', '2 × 2', '8 × 8'], a: 1, x: 'Her düğümün bir serbestlik derecesi (u) var: 5 düğüm, 5 bilinmeyen, 5 × 5 matris. Eleman matrisleri ise 2 × 2’dir.' },
+    { q: 'Eleman 3, düğüm 3 ile düğüm 4’ü bağlıyor. k₃ global matrisin hangi hücrelerine eklenir?', o: ['(3,3), (3,4), (4,3), (4,4)', '(1,1), (1,2), (2,1), (2,2)', 'Yalnızca (3,3)', 'Yalnızca (3,4) ve (4,3)'], a: 0, x: 'Eleman matrisinin satır ve sütunları elemanın düğüm numaralarına karşılık gelir: köşegenlere +k₃, çapraz hücrelere −k₃.' },
+    { q: 'Eleman rijitlik matrisinde her satırın toplamı neden sıfırdır?', o: ['Matris simetrik olduğu için', 'İki düğüm aynı miktarda yer değiştirirse yay uzamaz, kuvvet oluşmaz', 'E sıfır olduğu için', 'Yazım kolaylığı için'], a: 1, x: 'uᵢ = uᵢ₊₁ ise eleman katı cisim gibi ötelenir: uzama sıfır, kuvvet sıfır. [k −k; −k k]·{1; 1} = {0; 0}.' },
+    { q: 'Sınır şartı uygulanmadan [K]{u} = {F} neden çözülemez?', o: ['K simetrik değildir', 'K tekildir; çubuk bütün olarak serbestçe ötelenebilir', 'F sıfırdır', 'Denklem sayısı bilinmeyenden fazladır'], a: 1, x: 'Hiçbir yeri tutulmayan bir çubuğun konumu belirsizdir; sonsuz sayıda çözüm vardır. u₁ = 0 yazınca bu katı cisim hareketi engellenir.' },
+    { q: 'Delikli plaka örneğinde 2 ve 3 numaralı elemanlar paralel. Düğüm 2 ile 3 arasındaki toplam rijitlik nedir?', o: ['k₂ + k₃', 'k₂k₃ / (k₂ + k₃)', 'k₂ − k₃', 'k₂ ve k₃’ün büyüğü'], a: 0, x: 'Paralel yaylar aynı uzamayı yaşar ve kuvveti paylaşır; rijitlikler toplanır. Global matristeki (2,2) hücresinde k₁ + k₂ + k₃ görünmesinin nedeni budur. Seri yaylarda ise esneklikler (1/k) toplanır.' },
+    { q: 'Plaka örneğindeki σ⁽¹⁾ = 2560 lb/in² sonucunu elle nasıl doğrularsın?', o: ['σ = P/A₁ = 800 / (5 × 1/16)', 'σ = E·u₄', 'σ = k₁/A₁', 'σ = P·ℓ₁/E'], a: 0, x: 'Eleman 1 bütün yükü taşır: 800 / 0.3125 = 2560. Boşluk bölgesinde 400 / (2 × 1/16) = 3200. “Sonuç mantıklı mı?” sorusunun cevabı budur.' },
+    { q: 'Modelleme döngüsünde sonuç mantıksız çıktıysa (birim hatası, eksik sınır şartı) ne yapılır?', o: ['Sonuç raporlanır', 'Analiz düzenlenir, gerekirse matematiksel model geliştirilir', 'Malzeme hemen değiştirilir', 'Problem bırakılır'], a: 1, x: 'Mantıksız sonuç genellikle modelleme hatasıdır. Önce analiz düzenlenir; gerekirse daha ayrıntılı bir matematiksel modele geçilir.' },
+    { q: 'Bathe braket örneğindeki sehim formülünde 5/6 katsayısı nedir?', o: ['Güvenlik katsayısı', 'Poisson oranı', 'Dikdörtgen kesit için kayma düzeltme faktörü', 'Birim dönüşüm katsayısı'], a: 2, x: 'İkinci terim kayma deformasyonundan gelen sehimdir. Kayma gerilmesi kesitte düzgün dağılmadığı için etkin alan (5/6)A alınır.' },
+    { q: 'Hangisi son işlem (post-processing) aşamasına aittir?', o: ['Malzeme özelliklerini girmek', 'Ağ (mesh) oluşturmak', 'Eleman gerilmelerini hesaplayıp yorumlamak', 'Sınır şartlarını tanımlamak'], a: 2, x: 'Malzeme, ağ ve sınır şartları ön işlemdir. Sonuçlardan gerilme, moment, sehim gibi büyüklükleri çıkarıp yorumlamak son işlemdir.' },
+    { q: 'Konik çubukta eleman sayısı 1’den 16’ya çıkarılınca uç yer değiştirmesindeki hata ne olur?', o: ['Artar', 'Azalır (yaklaşık %3.8’den %0.02’ye)', 'Değişmez', 'Tam olarak sıfır olur'], a: 1, x: 'Ağ sıklaştıkça SEM çözümü tam çözüme yakınsar. Yakınsama deneyinde kaydırıcıyla kendin dene.' },
+  ];
+  const box = $('#quiz'); let answered = 0, right = 0;
+  function render() {
+    answered = 0; right = 0;
+    box.innerHTML = Q.map((q, i) => `<div class="q" data-q="${i}"><p class="qh"><span>${String(i + 1).padStart(2, '0')}</span>${q.q}</p><div class="opts">${q.o.map((o, j) => `<button type="button" class="opt" data-j="${j}">${o}</button>`).join('')}</div><p class="exp" hidden></p></div>`).join('');
+    score();
+  }
+  function score() { $('#qScore').textContent = `${right} doğru · ${answered} / ${Q.length} cevaplandı`; }
+  box.addEventListener('click', ev => {
+    const b = ev.target.closest('.opt'); if (!b || b.disabled) return;
+    const card = b.closest('.q'), q = Q[+card.dataset.q], j = +b.dataset.j;
+    $$('.opt', card).forEach(o => { o.disabled = true; if (+o.dataset.j === q.a) o.classList.add('right'); });
+    if (j !== q.a) b.classList.add('wrong'); else right++;
+    answered++;
+    const ex = $('.exp', card); ex.hidden = false; ex.innerHTML = (j === q.a ? '<b style="color:var(--ok)">Doğru.</b> ' : '<b style="color:var(--bad)">Yanlış.</b> ') + q.x;
+    score();
+  });
+  $('#qReset').addEventListener('click', render);
+  render();
+})();
+
+/* ================= İÇİNDEKİLER VURGUSU ================= */
+(function toc() {
+  const links = $$('.toc ol a'); const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const secs = [...map.keys()].map(id => document.getElementById(id)).filter(Boolean);
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.remove('active')); const a = map.get(e.target.id); if (a) a.classList.add('active'); } });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(s => io.observe(s));
+})();
+})();
+</script>
+
+<div class="mhd-foot"><span><span class="mhd-name">Muhammet Hanifi Dikici</span> <span class="mhd-mut">· Mühendislik Çalışma Notları</span></span><span class="mhd-mut"><a href="https://hanifidikici.github.io/">Tüm konular</a> · © 2026</span></div></body></html>
